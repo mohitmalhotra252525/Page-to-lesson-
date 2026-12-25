@@ -47,7 +47,7 @@ export function familyRouter(service,env=process.env){
    const raw=kidToken(req);if(!raw){if(req.headers['x-pagepal-managed']==='1')reject(401,'Ask your parent to open managed learning.','managed_required');return;}
    csrf(req);
    if(!service)reject(503,'Managed learning is unavailable right now.','managed_unavailable');
-   service.grant(raw);
+   return service.grant(raw);
   },
   matches:path=>path.startsWith('/api/parent/')||path.startsWith('/api/child/'),
   async run(req,res,url,body,send){

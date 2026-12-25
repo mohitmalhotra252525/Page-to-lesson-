@@ -1,4 +1,5 @@
 import { VERSION, analysis, understanding, draftSchema, resolution, selection } from './contract.js';
+import { decideEducational } from './intent.js';
 import { prepareImage, SafeError } from './images.js';
 
 function nextStep(result, quality, hasReadablePage) {
@@ -16,7 +17,7 @@ function nextStep(result, quality, hasReadablePage) {
   return { kind:'confirm', question:'Is this what you want to learn?' };
 }
 
-export async function analyzeFiles(files, { ocr, vision }) {
+export async function analyzeFiles(files, { ocr, vision, educationalGate=false, learningIntent='' }) {
   const images = [];
   for (const [i, file] of files.entries()) images.push(await prepareImage(file, i+1, { allowSmallWithVision: !!vision }));
   const eligible = (image) => !image.issues.some((x) => x.severity === 'unreadable');
@@ -33,13 +34,15 @@ export async function analyzeFiles(files, { ocr, vision }) {
   let result;
   if (!readable.length) result = { assessment:'unreadable' };
   else if (vision) {
-    result = await vision.understand(readable, extracted, readable.flatMap((i) => i.issues));
+    result = await vision.understand(readable, extracted, readable.flatMap((i) => i.issues), {educationalGate,learningIntent});
     result.candidateTopics = [...new Map(result.candidateTopics.map((t) => [t.title.toLowerCase(), t])).values()];
   } else {
     const credible = extracted.filter((p) => p.confidence >= 65 && /\p{L}/u.test(p.text));
     result = { assessment:'ambiguous', recognizedText:credible.map(p => ({ text:p.text.slice(0,6000), region:{ page:p.page, location:'detected text' } })) };
   }
-  const normalized = understanding.parse(result);
+  const decision=educationalGate?decideEducational(result.educationalIntent,new Set(readable.map(p=>p.page)),result.assessment):null;
+  const normalized = understanding.parse(decision && decision.decision!=='educational'
+    ? {assessment:result.assessment==='unreadable'?'unreadable':'ambiguous'} : result);
   const quality = images.map(({ buffer, smallImageReview, ...metadata }) => {
     // Drop only our provisional size warning when vision independently found
     // clear, attributable text. Preserve every provider or other local warning.
@@ -48,9 +51,12 @@ export async function analyzeFiles(files, { ocr, vision }) {
     if (hasClearText) metadata.issues = metadata.issues.filter((issue, index) => index !== 0 || issue.code !== 'low_resolution' || issue.severity !== 'partial');
     return metadata;
   });
-  return analysis.parse({ schemaVersion:VERSION, source:vision?'vision+ocr':'ocr-only', quality,
+  const baseNext=nextStep(normalized,quality,!!readable.length);
+  const next=baseNext.kind==='replace'||!decision||decision.decision==='educational'?baseNext:decision.decision==='uncertain'
+    ? {kind:'clarify_intent',question:vision?decision.question:'The picture reader is offline, so I can’t check a learning topic right now.'} : {kind:'unrelated',question:'I don’t see a study topic yet. Try a learning page or tell me what you want to learn from this picture.'};
+  return analysis.parse({ schemaVersion:VERSION, source:vision?'vision+ocr':'ocr-only', quality, ...(decision?{educationalIntent:decision}:{}),
     // The model-assisted output keeps the transcribed passages, not the raw OCR draft.
-    ocr:vision?[]:extracted.map(p => ({...p, text:p.confidence >= 65?p.text:''})), understanding:normalized, next:nextStep(normalized,quality,!!readable.length) });
+    ocr:vision||decision?.decision==='uncertain'||decision?.decision==='unrelated'?[]:extracted.map(p => ({...p, text:p.confidence >= 65?p.text:''})), understanding:normalized, next });
 }
 
 function workflowError() { return new SafeError(400, 'That choice isn’t available yet. Go back to your photo summary and try again.'); }
@@ -58,7 +64,7 @@ export function resolveUnderstanding(input, previous, change) {
   const result = analysis.parse(input);
   const cmd = selection.parse(change);
   let draft = previous ? draftSchema.parse(previous) : { status:'awaiting_focus', focus:null, childClarifications:[] };
-  if (draft.status === 'confirmed' || result.next.kind === 'replace') throw workflowError();
+  if (draft.status === 'confirmed' || ['replace','clarify_intent','unrelated'].includes(result.next.kind) || (result.educationalIntent && result.educationalIntent.decision!=='educational')) throw workflowError();
   const u = result.understanding;
   const focus = (topic, summary, provenance, regions = []) => ({ topic, summary, provenance, regions });
   const ai = () => focus(u.topic, u.summary, 'ai');

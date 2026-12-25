@@ -1,0 +1,64 @@
+{
+  "deployment": "https://page-to-lesson.vercel.app",
+  "modelNote": "Claude Haiku 5.5 is the app default for Anthropic. The public API signals vision availability and successful vision+ocr but does not independently expose the deployed model ID or the raw local OCR stage.",
+  "manualTopicSubmitted": false,
+  "reference": "https://pubs.usgs.gov/circ/circ1139/pdf/circ1139.pdf",
+  "usgsJpegs": {
+    "http": 200,
+    "seconds": 32.87,
+    "source": "vision+ocr",
+    "topic": "Ground water and surface water as a single resource; the hydrologic cycle",
+    "language": "en",
+    "next": "confirm",
+    "pageNumbers": [
+      1,
+      2
+    ],
+    "diagramCount": 1,
+    "selectedPhraseChecks": {
+      "1": {
+        "Ground Water and Surface Water": true,
+        "A Single Resource": true,
+        "contaminated aquifers": true,
+        "hydraulically connected": true
+      },
+      "2": {
+        "The Hydrologic Cycle and Interactions": true,
+        "precipitation": true,
+        "evaporation and transpiration": true,
+        "cubic miles": true
+      }
+    }
+  },
+  "syntheticHindiJpeg": {
+    "http": 200,
+    "seconds": 24.43,
+    "source": "vision+ocr",
+    "topic": "Tides (ज्वार और भाटा)",
+    "language": "Hindi",
+    "next": "confirm",
+    "pageNumbers": [
+      1
+    ],
+    "diagramCount": 0,
+    "selectedPhraseChecks": {
+      "1": {
+        "ज्वार और भाटा": true,
+        "समुद्र": true,
+        "चंद्रमा": true
+      }
+    }
+  },
+  "directPdf": {
+    "http": 415,
+    "error": "Photo 1: please choose a JPG, PNG or WebP image."
+  },
+  "browserChromiumTouchEmulation": {
+    "status": 200,
+    "ms": 32268,
+    "source": "vision+ocr",
+    "topic": "Ground water and surface water as a single resource, including the hydrologic cycle",
+    "next": "confirm",
+    "uiShowsTopic": true
+  }
+}

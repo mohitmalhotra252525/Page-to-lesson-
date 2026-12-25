@@ -9,7 +9,7 @@
   <link rel="icon" href="/art/pagepal.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/player/styles.css">
-  <script src="/app.js?v=scan-review-2" type="module"></script>
+  <script src="/app.js?v=stage-intent-1" type="module"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
@@ -74,6 +74,7 @@
         <input type="file" id="replacement" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden>
         <div id="previews" class="previews" hidden></div>
         <div id="upload-actions" class="upload-actions" hidden>
+          <div id="learning-intent-field" hidden><label for="learning-goal">What do you want to learn? (Optional)</label><input id="learning-goal" type="text" maxlength="240" placeholder="For example, why the ball swings" autocomplete="off"></div>
           <div class="button-row">
             <button class="btn secondary" id="add-more" type="button"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Add more</button>
             <button class="btn secondary icon-btn" id="add-camera" type="button" title="Take a photo" aria-label="Take another photo"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></button>

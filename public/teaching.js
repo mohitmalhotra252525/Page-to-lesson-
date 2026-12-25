@@ -32,7 +32,7 @@ export function teachingPanel({ confirmed, preferences, node, btn, icon, post, d
       content.replaceChildren(title,note,node('h5',null,hi?'सीखने के लक्ष्य':'Learning goals'),objectives,node('h5',null,hi?'सीखने के कदम':'Planned steps'),steps,
         ...(lesson.uncertainty.length?[node('h5',null,hi?'अभी स्पष्ट नहीं':'Still uncertain'),node('ul','plan-objectives',...lesson.uncertainty.map(i=>node('li',null,i.note)))]:[]),
         node('div','button-row',btn(hi?'पाठ खेलें':'Play lesson',()=>openLesson(plan),'primary'),
-          btn(hi?'योजना सहेजें':'Save lesson plan',()=>download(plan,'pagepal-lesson-plan.json'),'secondary')));
+          btn(hi?'योजना सहेजें':'Save lesson plan',()=>download(plan,'page-to-lesson-lesson-plan.json'),'secondary')));
       title.focus(); return;
     }
     if(reply.status==='unavailable') { content.replaceChildren(node('p','planner-note',reply.message)); return; }

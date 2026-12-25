@@ -1,4 +1,4 @@
-# PagePal — Phase 2: AI Teaching Brain
+# Page to Lesson — Phase 2: AI Teaching Brain
 
 ## Status
 
@@ -10,9 +10,9 @@ The existing app was a responsive browser frontend with a Node HTTP backend, Sha
 
 ## Use it
 
-**Browser:** Run `npm ci` and `npm start`, or open the PagePal live preview. Upload photos, confirm the topic, then use **Create lesson plan**. The planner preview describes planned interactions without running them. **Save lesson plan** exports the validated JSON. You can still save the Phase 1 summary independently.
+**Browser:** Run `npm ci` and `npm start`, or open the Page to Lesson live preview. Upload photos, confirm the topic, then use **Create lesson plan**. The planner preview describes planned interactions without running them. **Save lesson plan** exports the validated JSON. You can still save the Phase 1 summary independently.
 
-**Android:** Install [`PagePal-Android-debug.apk`](deliverables/PagePal-Android-debug.apk) on Android 7.0 or newer. Open **Server** and enter the HTTPS origin of a trusted, reachable PagePal backend (no extra path). For ongoing use, host the backend on a stable HTTPS origin; a workspace preview address may be temporary or access-restricted. The APK is a native Android shell for the shared PagePal UI, not an offline implementation. AI credentials never go in the APK. Camera capture uses an app-private temporary file and a limited URI grant; image browsing uses the Android document picker. JSON export uses the Android save dialog via an origin-bound WebView message port. These native behaviors were compiled, not verified on a phone.
+**Android:** Install [`PagePal-Android-debug.apk`](deliverables/PagePal-Android-debug.apk) on Android 7.0 or newer. Open **Server** and enter the HTTPS origin of a trusted, reachable Page to Lesson backend (no extra path). For ongoing use, host the backend on a stable HTTPS origin; a workspace preview address may be temporary or access-restricted. The APK is a native Android shell for the shared Page to Lesson UI, not an offline implementation. AI credentials never go in the APK. Camera capture uses an app-private temporary file and a limited URI grant; image browsing uses the Android document picker. JSON export uses the Android save dialog via an origin-bound WebView message port. These native behaviors were compiled, not verified on a phone.
 
 ```sh
 # Rebuild the debug APK with JDK, Android SDK API 35 and build-tools 35.0.0.

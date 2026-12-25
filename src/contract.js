@@ -33,6 +33,15 @@ export const understanding = z.object({
   confidence: z.enum(['low','medium','high']).default('low'),
   assessment: z.enum(['clear','partial','ambiguous','multiple','unreadable']),
 });
+export const learningIntent = z.string().trim().max(240).default('');
+export const educationalDecision = z.object({
+  decision:z.enum(['educational','uncertain','unrelated']), confidence:z.number().int().min(0).max(100),
+  detectedContent:list(text(120),8), concepts:list(text(100),8),
+  evidence:list(z.object({...located, observation:text(160)}),10),
+  uncertainty:list(text(160),8), question:text(140).nullable().default(null),
+  nextAction:z.enum(['review_topic','ask_intent','offer_new_upload']),
+});
+const receipt = z.string().max(160).optional();
 export const ocrPage = z.object({ page, text: z.string().max(18000), confidence: z.number().min(0).max(100) });
 export const analysis = z.object({
   schemaVersion: z.literal(VERSION),
@@ -40,7 +49,8 @@ export const analysis = z.object({
   quality: z.array(z.object({ page, width: z.number().int().positive(), height: z.number().int().positive(), exifNormalized: z.boolean(), issues: list(issue, 24) })).min(1).max(LIMITS.pages),
   ocr: list(ocrPage, LIMITS.pages),
   understanding,
-  next: z.object({ kind: z.enum(['confirm','replace','clarify_section','clarify_topic','choose_topic']), question: text(200) }),
+  educationalIntent:educationalDecision.optional(), receipt,
+  next: z.object({ kind: z.enum(['confirm','replace','clarify_section','clarify_topic','choose_topic','clarify_intent','unrelated']), question: text(200) }),
 });
 export const selection = z.object({
   action: z.enum(['choose','correct','explain','confirm']),
@@ -51,4 +61,4 @@ export const draftSchema = z.object({
   focus: z.object({ topic: text(280), summary: text(420).nullable(), provenance: z.enum(['ai','ai-selected-by-child','child']), regions: list(region, 8) }).nullable(),
   childClarifications: list(z.object({ text: text(280), verified: z.literal(false) }), 12),
 }).refine((draft) => draft.status === 'awaiting_focus' ? draft.focus === null : draft.focus !== null, { message:'A review or confirmation needs a focus.' });
-export const resolution = draftSchema.safeExtend({ schemaVersion: z.literal(VERSION), analysis });
+export const resolution = draftSchema.safeExtend({ schemaVersion: z.literal(VERSION), analysis, receipt });

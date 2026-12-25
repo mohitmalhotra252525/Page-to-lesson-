@@ -1,6 +1,8 @@
-# Page to Lesson (formerly PagePal)
+# Page to Lesson
 
 **Current status:** [Phase 6 validation report](PHASE6_REPORT.md) — not ready for a real-child pilot. [Android debug APK 0.5.1](deliverables/Page-to-Lesson-debug.apk) · [Google Play listing draft](deliverables/Play-Store-Listing.md) · [Phase 6 evidence bundle](deliverables/PagePal-Phase6-Validation-Evidence.zip) · [Phase 5 Parent Dashboard](PHASE5_REPORT.md) · [Learning report schema](deliverables/learning-report.schema.json)
+
+**Phase 7:** [Staging validation and pilot decision](PHASE7_REPORT.md) · [Controlled pilot runbook draft](validation/phase7/PILOT-RUNBOOK.md). Phase 7 is private staging-only and is not approved for real-child enrollment.
 
 For the optional Claude Haiku 5.5 transport and live validation commands, see the [Phase 6 Claude rerun notes](PHASE6_CLAUDE_RERUN.md).
 
@@ -12,7 +14,7 @@ Earlier work: [Phase 4 Adaptive Teacher](PHASE4_REPORT.md) · [Phase 3 2D Engine
 
 ## Phase 1: Universal Upload & Understanding (original report)
 
-PagePal reads uploaded educational pages, shows what it understood and where it is unsure, and asks the child to confirm or correct the study focus. Topics come from the uploaded evidence and the child’s choices, not a fixed curriculum or a prepared lesson library. This section records the Phase 1 implementation; the linked report explains what Phase 2 subsequently added.
+Page to Lesson reads uploaded educational pages, shows what it understood and where it is unsure, and asks the child to confirm or correct the study focus. Topics come from the uploaded evidence and the child’s choices, not a fixed curriculum or a prepared lesson library. This section records the Phase 1 implementation; the linked report explains what Phase 2 subsequently added.
 
 ## Workspace inspection
 
@@ -27,7 +29,7 @@ npm ci
 npm start
 ```
 
-Open the PagePal preview or `http://localhost:3000`. Without provider credentials the app runs in English OCR mode. It shows sufficiently confident text and lets the child supply and confirm a topic; it does not pretend to infer topics or understand diagrams in that mode.
+Open the Page to Lesson preview or `http://localhost:3000`. Without provider credentials the app runs in English OCR mode. It shows sufficiently confident text and lets the child supply and confirm a topic; it does not pretend to infer topics or understand diagrams in that mode.
 
 To enable the multimodal reader, copy `.env.example` to `.env`, set `AI_API_KEY`, and restart. Never commit the `.env` file.
 
@@ -62,7 +64,7 @@ The `vision` adapter exposes `inspect(images)` and `understand(images, ocr, issu
 
 ## Privacy and deployment boundaries
 
-The app does not persist uploaded files, filenames, analysis or notes to a database or disk. Browser previews are temporary object URLs; no public file-serving route exists for user uploads. API results use `Cache-Control: no-store`. The server bounds request size and active analysis work, rejects browser-designated cross-site submissions, and uses generic messages for internal/provider errors. No login or tracking was added, and nothing should be uploaded that identifies a child. In multimodal mode the configured provider receives re-encoded images and may receive OCR text. PagePal does not control provider retention or access policies. Review those policies, put rate limits and appropriate access controls in front of the endpoint, and validate your child-privacy requirements before production deployment.
+The app does not persist uploaded files, filenames, analysis or notes to a database or disk. Browser previews are temporary object URLs; no public file-serving route exists for user uploads. API results use `Cache-Control: no-store`. The server bounds request size and active analysis work, rejects browser-designated cross-site submissions, and uses generic messages for internal/provider errors. No login or tracking was added, and nothing should be uploaded that identifies a child. In multimodal mode the configured provider receives re-encoded images and may receive OCR text. Page to Lesson does not control provider retention or access policies. Review those policies, put rate limits and appropriate access controls in front of the endpoint, and validate your child-privacy requirements before production deployment.
 
 ## Tests and actual results
 

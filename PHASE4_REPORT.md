@@ -1,10 +1,10 @@
-# PagePal — Phase 4: Adaptive AI Teacher
+# Page to Lesson — Phase 4: Adaptive AI Teacher
 
 ## Try it
 
-- In the PagePal preview, select **Lesson player**, or open `/play` and load a saved plan. A plan generated in Phase 2 opens with **Play lesson**. In an activity, use **Hint** repeatedly to step through the visual support. Finish the lesson to see the learning report and optionally save its JSON.
+- In the Page to Lesson preview, select **Lesson player**, or open `/play` and load a saved plan. A plan generated in Phase 2 opens with **Play lesson**. In an activity, use **Hint** repeatedly to step through the visual support. Finish the lesson to see the learning report and optionally save its JSON.
 - **Save progress on this device** is optional. To resume an uploaded lesson after closing the app, keep its exported lesson JSON and reopen that same file. The engine demo can be reopened from the usual entry point. **Forget saved progress** deletes the local record for that lesson.
-- [Android debug APK 0.4.0](deliverables/PagePal-Phase4-Android-debug.apk): install on Android 7.0 or newer, then tap **Server** and enter the trusted HTTPS origin of a PagePal backend running Phase 4. The APK reuses the existing Android shell and WebView; it does not bundle the backend. The build and signature passed verification. It was not run on a physical device or emulator.
+- [Android debug APK 0.4.0](deliverables/PagePal-Phase4-Android-debug.apk): install on Android 7.0 or newer, then tap **Server** and enter the trusted HTTPS origin of a Page to Lesson backend running Phase 4. The APK reuses the existing Android shell and WebView; it does not bundle the backend. The build and signature passed verification. It was not run on a physical device or emulator.
 
 ## Inspection and scope
 
@@ -38,8 +38,8 @@ The teacher can offer a previously completed related or prerequisite step withou
 
 - **Off by default.** The active session works in memory. Opting in saves a compact, versioned device checkpoint keyed by the exact validated plan’s fingerprint. It includes activity state, concept evidence counters and progression, not uploaded material, passages, plan text, raw event history, a child profile, or contact information. It is not tied to an account.
 - The checkpoint can restore partial matches, sequence order, experiment settings, a completed step, and the final report. Playback state is checked against the original scene rules when restored. A storage failure or conflict does not stop the lesson. A revision check avoids overwriting a newer local checkpoint in common multi-tab scenarios; it is not cross-tab synchronization.
-- A checkpoint expires seven days after its last save and is removed when the app next checks its local records. Up to four checkpoints are retained per origin. A user can forget the current saved lesson immediately. Browser/Android origin storage is not encrypted by PagePal or access-controlled between users sharing a device; only opt in on a suitable device. Android WebView DOM storage is enabled and app backup remains disabled.
-- An already open player, its guidance, and report export continue if the network drops. Opening or reloading the app and validating a plan still need access to the PagePal backend. Progress does not sync between devices and cannot recreate a missing lesson file.
+- A checkpoint expires seven days after its last save and is removed when the app next checks its local records. Up to four checkpoints are retained per origin. A user can forget the current saved lesson immediately. Browser/Android origin storage is not encrypted by Page to Lesson or access-controlled between users sharing a device; only opt in on a suitable device. Android WebView DOM storage is enabled and app backup remains disabled.
+- An already open player, its guidance, and report export continue if the network drops. Opening or reloading the app and validating a plan still need access to the Page to Lesson backend. Progress does not sync between devices and cannot recreate a missing lesson file.
 
 ## Learning report and future handoff
 

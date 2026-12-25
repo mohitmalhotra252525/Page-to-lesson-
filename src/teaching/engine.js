@@ -152,6 +152,7 @@ export async function planLesson(raw, provider) {
   const msg=(en,hi)=>localized(language,en,hi);
   const result=(value)=>({schemaVersion:LESSON_VERSION,language,...value});
   if(confirmed.status!=='confirmed'||!focus) throw new SafeError(409,'Confirm the page topic before planning a lesson.');
+  if(a.educationalIntent && a.educationalIntent.decision!=='educational') return result(clarify('focus_mismatch','adjust_focus',msg('What would you like to learn from this picture?','इस तस्वीर से तुम क्या सीखना चाहते हो?')));
   if(!plain(280).safeParse(focus.topic).success) return result(clarify('focus_mismatch','adjust_focus',msg('What topic from the page should we use?','पेज का कौन-सा विषय लें?')));
   if(a.next.kind==='replace' || a.next.kind==='clarify_section' || ['partial','unreadable'].includes(u.assessment) || u.uncertainSections.length || a.quality.some(p=>p.issues.length)) {
     return result(clarify('unclear_source','retake',msg('Could you add a clearer photo of the part you want to learn?','जिस हिस्से को सीखना है, क्या उसकी साफ़ फ़ोटो भेज सकते हो?')));

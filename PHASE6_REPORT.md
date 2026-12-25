@@ -1,6 +1,6 @@
-# PagePal — Phase 6 validation report
+# Page to Lesson — Phase 6 validation report
 
-**Decision: not ready for a real-child pilot.** PagePal is more than a set of disconnected screens: a fresh upload went through actual OCR and child correction, a **simulated** teaching provider, the real interactive player, the adaptive report engine and the parent dashboard. The child and parent report exports matched. This demonstrates software integration, **not** reliable live AI understanding, teaching quality, or learning outcomes. Continue with fictional profiles only.
+**Decision: not ready for a real-child pilot.** Page to Lesson is more than a set of disconnected screens: a fresh upload went through actual OCR and child correction, a **simulated** teaching provider, the real interactive player, the adaptive report engine and the parent dashboard. The child and parent report exports matched. This demonstrates software integration, **not** reliable live AI understanding, teaching quality, or learning outcomes. Continue with fictional profiles only.
 
 **Final checks:** 63/63 Node tests; 22/22 existing Chromium scenarios; one additional full-chain Chromium audit; 17 actual local-OCR requests; 8 focused safety/reliability checks. Live vision and planner validation were **BLOCKED** by absent server credentials; physical Android testing and real-child observation were **NOT TESTED**. No live payment was attempted. The signed debug APK was inspected, not installed. No previous phase, provider, or storage architecture was replaced.
 

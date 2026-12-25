@@ -1,0 +1,42 @@
+{
+  "mode": "offline",
+  "method": "Actual local OCR/preflight fallback; expected is educator pre-label, not measured model accuracy.",
+  "output": [
+    {
+      "id": "notes-question",
+      "description": "authored phone Notes facsimile with one science question",
+      "expected": "educational",
+      "actual": "uncertain",
+      "next": "clarify_intent",
+      "http": 200,
+      "ms": 682
+    },
+    {
+      "id": "notes-reminder",
+      "description": "same visual format with ordinary reminder, no learning goal",
+      "expected": "unrelated",
+      "actual": "uncertain",
+      "next": "clarify_intent",
+      "http": 200,
+      "ms": 502
+    },
+    {
+      "id": "cricket-no-goal",
+      "description": "synthetic sports drawing, NOT a photograph",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "next": "clarify_intent",
+      "http": 200,
+      "ms": 398
+    },
+    {
+      "id": "cricket-with-goal",
+      "description": "same synthetic drawing with learner goal",
+      "expected": "educational",
+      "actual": "uncertain",
+      "next": "clarify_intent",
+      "http": 200,
+      "ms": 425
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# PagePal Phase 5 — Parent Dashboard
+# Page to Lesson Phase 5 — Parent Dashboard
 
 **Status:** Implemented and tested as a fictional-profile sandbox. Phase 6 was not started. The dashboard is available at `/parents` on the Phase 5 preview. The debug APK is `deliverables/PagePal-Phase5-Android-debug.apk`.
 
@@ -9,11 +9,11 @@
 3. Choose **Start child learning**. This signs the parent out of that browser and opens managed learning. Use a validated lesson plan from the photo-to-lesson flow or open a saved plan in the player. The built-in sample is not accepted as managed progress. In the preview, English OCR is available without credentials; generating a new plan requires a configured teaching provider.
 4. Complete a lesson, then sign in again to view its report. Or import a prior Phase 4 learning-report JSON from **Learning history**. Imports are identified separately and do not count as managed starts or completions. Do not use real child uploads or profiles here.
 
-The APK reuses the trusted-HTTPS Android WebView shell. Install the debug APK and enter the HTTPS origin of a running PagePal backend under **Server**. The APK does not bundle a server or AI provider. Existing Android file picker and document export paths are reused for lesson/report JSON.
+The APK reuses the trusted-HTTPS Android WebView shell. Install the debug APK and enter the HTTPS origin of a running Page to Lesson backend under **Server**. The APK does not bundle a server or AI provider. Existing Android file picker and document export paths are reused for lesson/report JSON.
 
 ## Architecture and changed files
 
-Before Phase 5, PagePal had a Node HTTP app with explicit static routes, validated lesson/report contracts, an Android WebView shell and opt-in device-only Phase 4 checkpoints. There was no account system or family database. The Phase 4 baseline was 55 Node checks. Phase 5 adds to these layers; it does not replace the OCR pipeline, planner, scene contracts, teaching engine, lesson player or existing report schema.
+Before Phase 5, Page to Lesson had a Node HTTP app with explicit static routes, validated lesson/report contracts, an Android WebView shell and opt-in device-only Phase 4 checkpoints. There was no account system or family database. The Phase 4 baseline was 55 Node checks. Phase 5 adds to these layers; it does not replace the OCR pipeline, planner, scene contracts, teaching engine, lesson player or existing report schema.
 
 | Files | What changed |
 | --- | --- |
@@ -83,7 +83,7 @@ When sandbox cookies are fully blocked, `PAGEPAL_PREVIEW_MEMORY_SESSION=1` allow
 
 ### Child-generated IDs and device pairing
 
-The child device opens `/join` and requests a `PP-` Child ID and a one-time, 15-minute pairing code; no name, email or learning data is collected at that point. The authenticated parent uses **Connect a child**, supplies both values and a fictional nickname, and records the sandbox declaration. The parent can then manage reports and limits using the existing ownership checks. The child uses **Check if my parent connected** and **Continue to learning** to activate the normal managed grant. The code is stored as a hash, claims are rate-limited and transactional, and claiming does not work with the ID alone. Parent-created profiles and existing profiles have stable Child IDs too; existing records were not reset. The active device link lasts up to 30 days, with managed grants lasting up to eight hours. One device can be linked per profile. Unlink/reconnect through **Child profiles** retains the permanent Child ID and history. Withdrawal, deletion, recovery and signing out everywhere end linked device access as appropriate. Reconnect requires a fresh code on the replacement device and renews the device link. The child device still needs browser cookies; the sandbox parent-only tab fallback can submit the parent side of a claim. Use two separate browser sessions or devices pointed at the same authorized PagePal backend. Production guardian verification and native-device runtime testing remain out of scope.
+The child device opens `/join` and requests a `PP-` Child ID and a one-time, 15-minute pairing code; no name, email or learning data is collected at that point. The authenticated parent uses **Connect a child**, supplies both values and a fictional nickname, and records the sandbox declaration. The parent can then manage reports and limits using the existing ownership checks. The child uses **Check if my parent connected** and **Continue to learning** to activate the normal managed grant. The code is stored as a hash, claims are rate-limited and transactional, and claiming does not work with the ID alone. Parent-created profiles and existing profiles have stable Child IDs too; existing records were not reset. The active device link lasts up to 30 days, with managed grants lasting up to eight hours. One device can be linked per profile. Unlink/reconnect through **Child profiles** retains the permanent Child ID and history. Withdrawal, deletion, recovery and signing out everywhere end linked device access as appropriate. Reconnect requires a fresh code on the replacement device and renews the device link. The child device still needs browser cookies; the sandbox parent-only tab fallback can submit the parent side of a claim. Use two separate browser sessions or devices pointed at the same authorized Page to Lesson backend. Production guardian verification and native-device runtime testing remain out of scope.
 
 Verification: **62 Node checks and 8 parent Chromium scenarios** passed, including expired/rotated/replayed pairing proof, cross-parent ownership, managed pause and withdrawal, and two separate browser sessions with link/unlink/reconnect on the same stable ID.
 

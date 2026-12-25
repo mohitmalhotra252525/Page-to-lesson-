@@ -1,0 +1,43 @@
+=== browser-smoke ===
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByLabel('What would you like to understand about this page?')
+
+    at /home/user/.cache/page-to-lesson-node22.Q1zC2gB8/test/browser-smoke.mjs:35:81
+    at async screen (/home/user/.cache/page-to-lesson-node22.Q1zC2gB8/test/browser-smoke.mjs:13:5)
+    at async file:///home/user/.cache/page-to-lesson-node22.Q1zC2gB8/test/browser-smoke.mjs:21:3 {
+  log: [
+    "  - waiting for getByLabel('What would you like to understand about this page?')"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.24.0
+=== browser-smoke exit 1  ===
+=== teaching-browser ===
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.fill: Timeout 12000ms exceeded.
+Call log:
+  - waiting for getByLabel('What would you like to understand about this page?')
+
+    at /home/user/.cache/page-to-lesson-node22.Q1zC2gB8/test/teaching-browser.mjs:22:79 {
+  log: [
+    "  - waiting for getByLabel('What would you like to understand about this page?')"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.24.0
+=== teaching-browser exit 1  ===
+=== player-browser ===
+PASS desktop: playback, mouse drag, matching, keyboard reorder, transform, group, experiment and final assessment
+PASS mobile touch: canceled drag, successful placement, portrait/landscape and reduced motion
+
+Runner reached its time limit during the player suite; teacher and parent were not run in this attempt.

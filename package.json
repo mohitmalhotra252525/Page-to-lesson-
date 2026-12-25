@@ -11,7 +11,7 @@
     "test:teacher-browser": "node test/teacher-browser.mjs",
     "test:parent-browser": "node test/parent-browser.mjs"
   },
-  "description": "Private educational image understanding, Phase 1",
+  "description": "Page to Lesson — AI interactive teacher",
   "dependencies": {
     "@tesseract.js-data/eng": "^1.0.0",
     "better-sqlite3": "^11.10.0",

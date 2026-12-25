@@ -137,7 +137,7 @@ async function showReport(id){
    h('h3',null,'Concept evidence'),h('ul','fd-concepts',...r.concepts.map(c=>h('li',null,h('div',null,h('strong',null,c.name),h('small',null,`${c.independentActivities} independent · ${c.assistedActivities} with support${c.improvedWithSupport?' · improved with support':''}`)),h('span',`fd-pill ${c.status}`,badges[c.status])))),
    h('h3',null,'Activity support'),h('ul','fd-phase-list',...r.activitiesCompleted.map((a,i)=>h('li',null,h('span',null,`Activity ${i+1} · ${a.phase==='assess'?'Check':a.phase==='practice'?'Practice':'Introduction'}`),h('span',null,`${labels[a.evidence]} · ${a.hintsUsed} hints${a.highestHintLevel===4?' · Alternate view offered':''}`)))),
    h('div','fd-next',h('strong',null,'Suggested next step'),h('p',null,target?`${r.suggestedNext.kind==='practice_concept'?'Try another short activity on':'Try a new example of'} ${target.name}.`:'No next concept was recorded.')),
-   h('p','fd-muted','These are observations from this lesson, not a measure of ability or mastery.'),btn('Download report JSON',()=>downloadJson(r,'pagepal-learning-report.json'),'secondary'));
+   h('p','fd-muted','These are observations from this lesson, not a measure of ability or mastery.'),btn('Download report JSON',()=>downloadJson(r,'page-to-lesson-learning-report.json'),'secondary'));
   modal(result.title,summary);
  }catch(error){modal('Learning report',h('p','fd-error',error.message));}
 }

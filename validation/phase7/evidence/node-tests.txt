@@ -1,0 +1,472 @@
+TAP version 13
+# Subtest: native Anthropic vision sends normalized image blocks; local page and response validation remain active
+ok 1 - native Anthropic vision sends normalized image blocks; local page and response validation remain active
+  ---
+  duration_ms: 41.46998
+  type: 'test'
+  ...
+# Subtest: native Anthropic planner sends text evidence only and passes the existing plan/playability contract
+ok 2 - native Anthropic planner sends text evidence only and passes the existing plan/playability contract
+  ---
+  duration_ms: 25.5565
+  type: 'test'
+  ...
+# Subtest: native Anthropic rejects incomplete or invalid output safely; a missing credential never falls back to another key
+ok 3 - native Anthropic rejects incomplete or invalid output safely; a missing credential never falls back to another key
+  ---
+  duration_ms: 1.936783
+  type: 'test'
+  ...
+# Subtest: Phase 5 auth: validation, CSRF, rotated login/logout, single-use recovery and expiry
+ok 4 - Phase 5 auth: validation, CSRF, rotated login/logout, single-use recovery and expiry
+  ---
+  duration_ms: 1020.365138
+  type: 'test'
+  ...
+# Subtest: Phase 5 reports: owner and sibling isolation, empty states, observed evidence, idempotence, filters and unchanged export payload
+ok 5 - Phase 5 reports: owner and sibling isolation, empty states, observed evidence, idempotence, filters and unchanged export payload
+  ---
+  duration_ms: 383.025383
+  type: 'test'
+  ...
+# Subtest: Phase 5 managed limits: cap, India rollover, server expiry, pause, uploads and withdrawal
+ok 6 - Phase 5 managed limits: cap, India rollover, server expiry, pause, uploads and withdrawal
+  ---
+  duration_ms: 248.768242
+  type: 'test'
+  ...
+# Subtest: Phase 5 sandbox plans: owner-bound checkout, verified receipt, fail, switch, cancel and expiry; account and retention purge
+ok 7 - Phase 5 sandbox plans: owner-bound checkout, verified receipt, fail, switch, cancel and expiry; account and retention purge
+  ---
+  duration_ms: 674.917218
+  type: 'test'
+  ...
+# Subtest: Phase 5 non-sandbox configuration disables family routes without disabling Phase 1–4
+ok 8 - Phase 5 non-sandbox configuration disables family routes without disabling Phase 1–4
+  ---
+  duration_ms: 5.667226
+  type: 'test'
+  ...
+# Subtest: Preview tab credential is opt-in, expiring, parent-only and revoked by logout
+ok 9 - Preview tab credential is opt-in, expiring, parent-only and revoked by logout
+  ---
+  duration_ms: 416.099037
+  type: 'test'
+  ...
+# Subtest: Child-generated ID: two devices, one-time proof, profile ownership, consent, guarded learning and unlink
+ok 10 - Child-generated ID: two devices, one-time proof, profile ownership, consent, guarded learning and unlink
+  ---
+  duration_ms: 281.437684
+  type: 'test'
+  ...
+# Subtest: clear printed textbook scans through real local OCR with no provider
+ok 11 - clear printed textbook scans through real local OCR with no provider
+  ---
+  duration_ms: 1059.238905
+  type: 'test'
+  ...
+# Subtest: image quality detects blur, darkness and low resolution; EXIF rotation is normalized and stripped
+ok 12 - image quality detects blur, darkness and low resolution; EXIF rotation is normalized and stripped
+  ---
+  duration_ms: 370.452593
+  type: 'test'
+  ...
+# Subtest: unreadable photo never invokes OCR or vision; a retake is required
+ok 13 - unreadable photo never invokes OCR or vision; a retake is required
+  ---
+  duration_ms: 56.048904
+  type: 'test'
+  ...
+# Subtest: small but potentially readable crops reach vision instead of being rejected by dimensions
+ok 14 - small but potentially readable crops reach vision instead of being rejected by dimensions
+  ---
+  duration_ms: 41.537607
+  type: 'test'
+  ...
+# Subtest: an advisory size warning does not block confirmation when vision reads a small page clearly
+ok 15 - an advisory size warning does not block confirmation when vision reads a small page clearly
+  ---
+  duration_ms: 33.751606
+  type: 'test'
+  ...
+# Subtest: truly tiny thumbnails and small photos vision cannot read still require a retake
+ok 16 - truly tiny thumbnails and small photos vision cannot read still require a retake
+  ---
+  duration_ms: 25.274531
+  type: 'test'
+  ...
+# Subtest: unfamiliar topic uses preflight → OCR → vision, then supports confirmation and a correction
+ok 17 - unfamiliar topic uses preflight → OCR → vision, then supports confirmation and a correction
+  ---
+  duration_ms: 62.39894
+  type: 'test'
+  ...
+# Subtest: handwritten question and math keep their notation and separate page references
+ok 18 - handwritten question and math keep their notation and separate page references
+  ---
+  duration_ms: 97.932292
+  type: 'test'
+  ...
+# Subtest: scientific diagrams retain related text; maps and charts have labels and table cells can be unknown
+ok 19 - scientific diagrams retain related text; maps and charts have labels and table cells can be unknown
+  ---
+  duration_ms: 96.52931
+  type: 'test'
+  ...
+# Subtest: multiple topics ask for one selected focus and reject unknown candidates
+ok 20 - multiple topics ask for one selected focus and reject unknown candidates
+  ---
+  duration_ms: 60.366331
+  type: 'test'
+  ...
+# Subtest: cropped exercise asks for the affected region and never fills in a missing value
+ok 21 - cropped exercise asks for the affected region and never fills in a missing value
+  ---
+  duration_ms: 58.784131
+  type: 'test'
+  ...
+# Subtest: vision preflight flags orientation, overlapping pages, obscured details and tiny labels
+ok 22 - vision preflight flags orientation, overlapping pages, obscured details and tiny labels
+  ---
+  duration_ms: 60.281549
+  type: 'test'
+  ...
+# Subtest: one unreadable page is reported while the other keeps its original page number
+ok 23 - one unreadable page is reported while the other keeps its original page number
+  ---
+  duration_ms: 91.317036
+  type: 'test'
+  ...
+# Subtest: the pipeline treats medium confidence and an insufficient multiple-topic result as ambiguous
+ok 24 - the pipeline treats medium confidence and an insufficient multiple-topic result as ambiguous
+  ---
+  duration_ms: 111.48848
+  type: 'test'
+  ...
+# Subtest: provider output with invalid locations, malformed JSON or provider failure fails safely
+ok 25 - provider output with invalid locations, malformed JSON or provider failure fails safely
+  ---
+  duration_ms: 250.506872
+  type: 'test'
+  ...
+# Subtest: server validates request count, bytes, type, decode, pixel cap and cross-site requests
+ok 26 - server validates request count, bytes, type, decode, pixel cap and cross-site requests
+  ---
+  duration_ms: 449.306257
+  type: 'test'
+  ...
+# Subtest: HTTP upload and confirmation return versioned no-store JSON with no public photo route
+ok 27 - HTTP upload and confirmation return versioned no-store JSON with no public photo route
+  ---
+  duration_ms: 85.363234
+  type: 'test'
+  ...
+# Subtest: Phase 6: malformed resolve and plan bodies return 400 with or without a query string
+ok 28 - Phase 6: malformed resolve and plan bodies return 400 with or without a query string
+  ---
+  duration_ms: 12.103767
+  type: 'test'
+  ...
+# Subtest: staging: uncertain and unrelated cannot start a lesson; a stated learning goal goes back to vision with the actual image
+ok 29 - staging: uncertain and unrelated cannot start a lesson; a stated learning goal goes back to vision with the actual image
+  ---
+  duration_ms: 241.275596
+  type: 'test'
+  ...
+# Subtest: rejects fabricated, tampered, expired and cross-session analysis and planner receipts
+ok 30 - rejects fabricated, tampered, expired and cross-session analysis and planner receipts
+  ---
+  duration_ms: 64.65032
+  type: 'test'
+  ...
+# Subtest: low confidence, absent or wrong-page evidence, and offline OCR never authorize teaching
+ok 31 - low confidence, absent or wrong-page evidence, and offline OCR never authorize teaching
+  ---
+  duration_ms: 202.794142
+  type: 'test'
+  ...
+# Subtest: pause and private access gates, per-session/per-child/per-parent caps, deduplication and privacy allowlist
+ok 32 - pause and private access gates, per-session/per-child/per-parent caps, deduplication and privacy allowlist
+  ---
+  duration_ms: 15.235171
+  type: 'test'
+  ...
+# Subtest: Claude request contains real image blocks and bounded learner goal, contract rejects invalid model output
+ok 33 - Claude request contains real image blocks and bounded learner goal, contract rejects invalid model output
+  ---
+  duration_ms: 46.01079
+  type: 'test'
+  ...
+# Subtest: optional measured-price guard limits new work after a metered threshold or unknown billing
+ok 34 - optional measured-price guard limits new work after a metered threshold or unknown billing
+  ---
+  duration_ms: 0.54252
+  type: 'test'
+  ...
+# Subtest: named staging branch does not run the legacy app without Preview-only security configuration
+ok 35 - named staging branch does not run the legacy app without Preview-only security configuration
+  ---
+  duration_ms: 0.233146
+  type: 'test'
+  ...
+# Subtest: Phase 2 v1 handoff renders diverse structured plans without changing the original scene vocabulary
+ok 36 - Phase 2 v1 handoff renders diverse structured plans without changing the original scene vocabulary
+  ---
+  duration_ms: 48.781159
+  type: 'test'
+  ...
+# Subtest: v2 is negotiated separately; unrequested extensions and unsupported experiment claims are rejected
+ok 37 - v2 is negotiated separately; unrequested extensions and unsupported experiment claims are rejected
+  ---
+  duration_ms: 10.085443
+  type: 'test'
+  ...
+# Subtest: validates strict enums, bounds, actions, layer/group IDs, safe text, and declarative resources
+ok 38 - validates strict enums, bounds, actions, layer/group IDs, safe text, and declarative resources
+  ---
+  duration_ms: 29.194385
+  type: 'test'
+  ...
+# Subtest: drag/click placement rejects incorrect drops, accepts correct targets, and tracks attempts
+ok 39 - drag/click placement rejects incorrect drops, accepts correct targets, and tracks attempts
+  ---
+  duration_ms: 1.498803
+  type: 'test'
+  ...
+# Subtest: matching locks correct pairs and requires every pair, not just one
+ok 40 - matching locks correct pairs and requires every pair, not just one
+  ---
+  duration_ms: 0.436938
+  type: 'test'
+  ...
+# Subtest: sequence rejects bad order, supports reordering and removal, and validates final order
+ok 41 - sequence rejects bad order, supports reordering and removal, and validates final order
+  ---
+  duration_ms: 0.265932
+  type: 'test'
+  ...
+# Subtest: rotation, resizing and movement have typed goals and validated bounds
+ok 42 - rotation, resizing and movement have typed goals and validated bounds
+  ---
+  duration_ms: 0.526565
+  type: 'test'
+  ...
+# Subtest: group assembly can combine and separate the same parts while keeping their identities
+ok 43 - group assembly can combine and separate the same parts while keeping their identities
+  ---
+  duration_ms: 0.372632
+  type: 'test'
+  ...
+# Subtest: finite experiments require distinct observations and allow repeated setting changes
+ok 44 - finite experiments require distinct observations and allow repeated setting changes
+  ---
+  duration_ms: 0.496211
+  type: 'test'
+  ...
+# Subtest: choice supports retry and only the designated answer succeeds
+ok 45 - choice supports retry and only the designated answer succeeds
+  ---
+  duration_ms: 0.511969
+  type: 'test'
+  ...
+# Subtest: animation frames handle position, opacity, highlight, rotation, scale, and deterministic replay
+ok 46 - animation frames handle position, opacity, highlight, rotation, scale, and deterministic replay
+  ---
+  duration_ms: 0.916728
+  type: 'test'
+  ...
+# Subtest: validation API safe errors and no-store behavior; existing routes are present
+ok 47 - validation API safe errors and no-store behavior; existing routes are present
+  ---
+  duration_ms: 55.224887
+  type: 'test'
+  ...
+# Subtest: one correct first attempt is partial evidence, not mastery; records expected and actual outcomes
+ok 48 - one correct first attempt is partial evidence, not mastery; records expected and actual outcomes
+  ---
+  duration_ms: 7.582918
+  type: 'test'
+  ...
+# Subtest: one targeted error followed by an independent correction is isolated recovery, not a diagnosis
+ok 49 - one targeted error followed by an independent correction is isolated recovery, not a diagnosis
+  ---
+  duration_ms: 0.788952
+  type: 'test'
+  ...
+# Subtest: ambiguous off-target drops request clarification, and time alone never changes the assessment
+ok 50 - ambiguous off-target drops request clarification, and time alone never changes the assessment
+  ---
+  duration_ms: 0.648819
+  type: 'test'
+  ...
+# Subtest: repeated comparable wrong responses trigger an alternative, not a claim about why
+ok 51 - repeated comparable wrong responses trigger an alternative, not a claim about why
+  ---
+  duration_ms: 0.507658
+  type: 'test'
+  ...
+# Subtest: progressive hints use safe clues, a step demonstration, and a different representation; assessment answers stay concealed
+ok 52 - progressive hints use safe clues, a step demonstration, and a different representation; assessment answers stay concealed
+  ---
+  duration_ms: 1.204506
+  type: 'test'
+  ...
+# Subtest: assigns assisted progress after a hint and does not double-credit a cleared and repeated activity
+ok 53 - assigns assisted progress after a hint and does not double-credit a cleared and repeated activity
+  ---
+  duration_ms: 0.595152
+  type: 'test'
+  ...
+# Subtest: experimentation records changes and completion as participation; independent assessment adds different evidence
+ok 54 - experimentation records changes and completion as participation; independent assessment adds different evidence
+  ---
+  duration_ms: 0.732887
+  type: 'test'
+  ...
+# Subtest: separate independent design and assessment challenges support understanding; prior independent work suggests fewer prompts
+ok 55 - separate independent design and assessment challenges support understanding; prior independent work suggests fewer prompts
+  ---
+  duration_ms: 3.202352
+  type: 'test'
+  ...
+# Subtest: same task labeled practice and assessment is not enough for demonstrated understanding
+ok 56 - same task labeled practice and assessment is not enough for demonstrated understanding
+  ---
+  duration_ms: 22.252612
+  type: 'test'
+  ...
+# Subtest: coach policy follows interaction and concept for unfamiliar English and Hindi plans
+ok 57 - coach policy follows interaction and concept for unfamiliar English and Hindi plans
+  ---
+  duration_ms: 18.551573
+  type: 'test'
+  ...
+# Subtest: duplicate, foreign, and out-of-order events are ignored; sequence resumes from the checkpoint
+ok 58 - duplicate, foreign, and out-of-order events are ignored; sequence resumes from the checkpoint
+  ---
+  duration_ms: 0.595761
+  type: 'test'
+  ...
+# Subtest: checkpoint reopens partial placements, sequences, experiments, and completed activities; malformed data fails closed
+ok 59 - checkpoint reopens partial placements, sequences, experiments, and completed activities; malformed data fails closed
+  ---
+  duration_ms: 0.516416
+  type: 'test'
+  ...
+# Subtest: device storage is opt-in, scoped by fingerprint, bounded and expires; forgetting clears only that lesson
+ok 60 - device storage is opt-in, scoped by fingerprint, bounded and expires; forgetting clears only that lesson
+  ---
+  duration_ms: 33.727152
+  type: 'test'
+  ...
+# Subtest: busy tabs and storage failures do not replace newer progress or stop play
+ok 61 - busy tabs and storage failures do not replace newer progress or stop play
+  ---
+  duration_ms: 0.46984
+  type: 'test'
+  ...
+# Subtest: validated plan adapter and scene semantics: science
+ok 62 - validated plan adapter and scene semantics: science
+  ---
+  duration_ms: 24.256609
+  type: 'test'
+  ...
+# Subtest: validated plan adapter and scene semantics: math
+ok 63 - validated plan adapter and scene semantics: math
+  ---
+  duration_ms: 4.105286
+  type: 'test'
+  ...
+# Subtest: validated plan adapter and scene semantics: geometry
+ok 64 - validated plan adapter and scene semantics: geometry
+  ---
+  duration_ms: 8.282481
+  type: 'test'
+  ...
+# Subtest: validated plan adapter and scene semantics: history
+ok 65 - validated plan adapter and scene semantics: history
+  ---
+  duration_ms: 3.952241
+  type: 'test'
+  ...
+# Subtest: validated plan adapter and scene semantics: grammar
+ok 66 - validated plan adapter and scene semantics: grammar
+  ---
+  duration_ms: 4.067652
+  type: 'test'
+  ...
+# Subtest: validated plan adapter and scene semantics: map
+ok 67 - validated plan adapter and scene semantics: map
+  ---
+  duration_ms: 3.748919
+  type: 'test'
+  ...
+# Subtest: validated plan adapter and scene semantics: handwritten
+ok 68 - validated plan adapter and scene semantics: handwritten
+  ---
+  duration_ms: 3.31631
+  type: 'test'
+  ...
+# Subtest: validated plan adapter and scene semantics: hindi
+ok 69 - validated plan adapter and scene semantics: hindi
+  ---
+  duration_ms: 4.15534
+  type: 'test'
+  ...
+# Subtest: pending, missing, unclear and conflicting Phase 1 evidence never reaches the provider
+ok 70 - pending, missing, unclear and conflicting Phase 1 evidence never reaches the provider
+  ---
+  duration_ms: 4.009696
+  type: 'test'
+  ...
+# Subtest: source and child inputs are separate; preferred language/age/grade/reading level reach the provider
+ok 71 - source and child inputs are separate; preferred language/age/grade/reading level reach the provider
+  ---
+  duration_ms: 2.775467
+  type: 'test'
+  ...
+# Subtest: provider can ask about a contradiction, insufficient reading context, wrong focus or unsupported interaction
+ok 72 - provider can ask about a contradiction, insufficient reading context, wrong focus or unsupported interaction
+  ---
+  duration_ms: 3.590751
+  type: 'test'
+  ...
+# Subtest: malformed, executable, ungrounded, misplaced, and unassessable outputs are rejected
+ok 73 - malformed, executable, ungrounded, misplaced, and unassessable outputs are rejected
+  ---
+  duration_ms: 21.946771
+  type: 'test'
+  ...
+# Subtest: numbers, units and raw equations are not rewritten as new facts
+ok 74 - numbers, units and raw equations are not rewritten as new facts
+  ---
+  duration_ms: 5.383932
+  type: 'test'
+  ...
+# Subtest: OpenAI-compatible adapter sends JSON evidence without pictures and filters provider errors
+ok 75 - OpenAI-compatible adapter sends JSON evidence without pictures and filters provider errors
+  ---
+  duration_ms: 6.042047
+  type: 'test'
+  ...
+# Subtest: HTTP lesson API uses no-store and leaves Phase 1 APIs available
+ok 76 - HTTP lesson API uses no-store and leaves Phase 1 APIs available
+  ---
+  duration_ms: 50.070646
+  type: 'test'
+  ...
+# Subtest: hosting entry starts on import and serves the real app with family sandbox off
+ok 77 - hosting entry starts on import and serves the real app with family sandbox off
+  ---
+  duration_ms: 472.782837
+  type: 'test'
+  ...
+1..77
+# tests 77
+# suites 0
+# pass 77
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11659.726564

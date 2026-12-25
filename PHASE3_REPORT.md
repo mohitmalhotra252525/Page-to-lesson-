@@ -1,10 +1,10 @@
-# PagePal — Phase 3: Universal Interactive 2D Engine
+# Page to Lesson — Phase 3: Universal Interactive 2D Engine
 
 ## Status and how to try it
 
-- In the PagePal preview select **Lesson player** to try the abstract Shape Studio engine demo. This is a test scene for the controls, not a lesson selected by the AI or a fallback for failed lesson generation.
-- After confirming a topic and generating a lesson, choose **Play lesson**. The player opens without discarding your upload, summary, or plan. You can also go to `/play` and use **Open lesson file** to play a saved PagePal JSON plan without an AI key.
-- [Android debug APK 0.3.0](deliverables/PagePal-Phase3-Android-debug.apk): install on Android 7.0 or newer, then use **Server** to connect to a trusted HTTPS PagePal backend running this version. The APK is a shell for the same player and UI, not a bundled offline backend. The Android build and signature were verified, but the APK was not run on a physical phone or tablet in this workspace.
+- In the Page to Lesson preview select **Lesson player** to try the abstract Shape Studio engine demo. This is a test scene for the controls, not a lesson selected by the AI or a fallback for failed lesson generation.
+- After confirming a topic and generating a lesson, choose **Play lesson**. The player opens without discarding your upload, summary, or plan. You can also go to `/play` and use **Open lesson file** to play a saved Page to Lesson JSON plan without an AI key.
+- [Android debug APK 0.3.0](deliverables/PagePal-Phase3-Android-debug.apk): install on Android 7.0 or newer, then use **Server** to connect to a trusted HTTPS Page to Lesson backend running this version. The APK is a shell for the same player and UI, not a bundled offline backend. The Android build and signature were verified, but the APK was not run on a physical phone or tablet in this workspace.
 
 The Phase 3 code and browser tests are complete. Acceptance on representative Android hardware and live-model generation remain unverified. **Phases 4, 5, and 6 were not started.**
 

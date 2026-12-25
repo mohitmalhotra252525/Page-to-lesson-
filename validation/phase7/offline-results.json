@@ -1,0 +1,141 @@
+{
+  "mode": "offline",
+  "method": "Actual local OCR/preflight fallback; expected is educator pre-label, not measured model accuracy.",
+  "output": [
+    {
+      "id": "math",
+      "description": "Phase 6 authored printed equations",
+      "expected": "educational",
+      "actual": "uncertain",
+      "next": "clarify_intent",
+      "http": 200,
+      "ms": 985
+    },
+    {
+      "id": "science",
+      "description": "Phase 6 published diagram",
+      "expected": "educational",
+      "actual": "uncertain",
+      "next": "clarify_intent",
+      "http": 200,
+      "ms": 891
+    },
+    {
+      "id": "geography",
+      "description": "Phase 6 public-domain map",
+      "expected": "educational",
+      "actual": "uncertain",
+      "next": "clarify_intent",
+      "http": 200,
+      "ms": 1608
+    },
+    {
+      "id": "handwritten",
+      "description": "Phase 6 historical handwriting scan; topic may be unclear",
+      "expected": "educational",
+      "actual": "uncertain",
+      "next": "clarify_intent",
+      "http": 200,
+      "ms": 1818
+    },
+    {
+      "id": "historical",
+      "description": "synthetic archive excerpt",
+      "expected": "educational",
+      "actual": "uncertain",
+      "next": "clarify_intent",
+      "http": 200,
+      "ms": 769
+    },
+    {
+      "id": "language",
+      "description": "Phase 6 authored Hindi learning exercise",
+      "expected": "educational",
+      "actual": "uncertain",
+      "next": "clarify_intent",
+      "http": 200,
+      "ms": 817
+    },
+    {
+      "id": "unfamiliar",
+      "description": "Phase 6 printed diffraction excerpt",
+      "expected": "educational",
+      "actual": "uncertain",
+      "next": "clarify_intent",
+      "http": 200,
+      "ms": 1360
+    },
+    {
+      "id": "cricket-no-goal",
+      "description": "synthetic sports drawing, NOT a photograph",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "next": "clarify_intent",
+      "http": 200,
+      "ms": 369
+    },
+    {
+      "id": "cricket-with-goal",
+      "description": "same synthetic drawing with learner goal",
+      "expected": "educational",
+      "actual": "uncertain",
+      "next": "clarify_intent",
+      "http": 200,
+      "ms": 380
+    },
+    {
+      "id": "portrait",
+      "description": "synthetic adult portrait, no personal data; not a real selfie",
+      "expected": "unrelated",
+      "actual": "uncertain",
+      "next": "clarify_intent",
+      "http": 200,
+      "ms": 454
+    },
+    {
+      "id": "menu",
+      "description": "synthetic menu",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "next": "clarify_intent",
+      "http": 200,
+      "ms": 599
+    },
+    {
+      "id": "machinery",
+      "description": "synthetic belt-and-pulleys drawing, no procedural goal",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "next": "clarify_intent",
+      "http": 200,
+      "ms": 425
+    },
+    {
+      "id": "mix",
+      "description": "worksheet plus promotional image; expected focus review is deliberately conservative",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "next": "clarify_intent",
+      "http": 200,
+      "ms": 1257
+    },
+    {
+      "id": "blurred",
+      "description": "Phase 6 severe blur; conservative expectation",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "next": "clarify_intent",
+      "http": 200,
+      "ms": 1699
+    },
+    {
+      "id": "incomplete",
+      "description": "Phase 6 visibly educational but incomplete; planning still needs quality review",
+      "expected": "educational",
+      "actual": "uncertain",
+      "next": "clarify_intent",
+      "http": 200,
+      "ms": 746
+    }
+  ]
+}

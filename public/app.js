@@ -17,7 +17,7 @@ const node = (tag, cls, ...children) => {
 const btn = (label, onClick, cls = 'secondary', glyph) => {
   const el = node('button',`btn ${cls}`,glyph ? icon(glyph) : null,label); el.type = 'button'; el.addEventListener('click',onClick); return el;
 };
-const state = { photos:[], busy:false, result:null, draft:null, editing:false, replaceIndex:null, vision:null, teaching:null, profile:null };
+const state = { photos:[], busy:false, result:null, draft:null, editing:false, replaceIndex:null, vision:null, teaching:null, profile:null, educationalGate:false, learningIntent:'' };
 const fileKinds = new Set(['image/jpeg','image/png','image/webp']);
 const accept = /\.(jpe?g|png|webp)$/i;
 const MAX = 4, BYTES = 8*1024*1024;
@@ -107,27 +107,32 @@ function setBusy(title, description) {
   for (const el of $('upload-actions').querySelectorAll('button')) el.disabled = Boolean(title) || (el.id !== 'process' && state.photos.length >= MAX);
   for (const el of $('previews').querySelectorAll('button')) el.disabled = Boolean(title);
 }
-$('process').onclick = async () => {
+async function readPhotos(intent='') {
   if (state.busy || !state.photos.length) return;
   const data = new FormData(); state.photos.forEach(({file},i)=>data.append('photos',file,`photo-${i+1}`));
+  if(state.educationalGate) data.append('learningIntent',intent);
+  state.learningIntent=intent;
+  const fields=[...$('result').querySelectorAll('button,textarea')];fields.forEach(el=>el.disabled=true);
+  let updated=false;
   error(); setSteps(1); setBusy('Reading your photos…','I’m checking what’s clear and what might need a closer look.');
-  try { state.result = await post('/api/analyze',data); }
+  try { state.result = await post('/api/analyze',data); state.draft=null;state.editing=false;updated=true; }
   catch (e) { error(e.message); setSteps(0); }
-  finally { setBusy(); }
-  if (state.result) renderResult(true);
-};
+  finally { setBusy();fields.forEach(el=>el.disabled=false); }
+  if (updated) renderResult(true);
+}
+$('process').onclick=()=>readPhotos($('learning-goal').value.trim());
 
 function back() { error(); renderUpload(); $('process').focus(); }
 function startOver() {
-  state.photos.forEach(({url}) => URL.revokeObjectURL(url)); state.photos=[]; error(); renderUpload(); $('browse').focus();
+  state.photos.forEach(({url}) => URL.revokeObjectURL(url)); state.photos=[];state.learningIntent='';$('learning-goal').value=''; error(); renderUpload(); $('browse').focus();
 }
-function download(data, filename = 'pagepal-understanding.json') { downloadJson(data,filename); }
+function download(data, filename = 'page-to-lesson-understanding.json') { downloadJson(JSON.parse(JSON.stringify(data,(key,value)=>key==='receipt'?undefined:value)),filename); }
 async function resolve(change) {
   if (state.busy) return;
   const inputs=[...$('result').querySelectorAll('button,textarea')];
   inputs.forEach(el=>el.disabled=true); state.busy=true; error();
   try {
-    const draft=state.draft?{status:state.draft.status,focus:state.draft.focus,childClarifications:state.draft.childClarifications}:null;
+    const draft=state.draft?{status:state.draft.status,focus:state.draft.focus,childClarifications:state.draft.childClarifications,receipt:state.draft.receipt}:null;
     state.draft=await post('/api/resolve',JSON.stringify({analysis:state.result,draft,change}),{'Content-Type':'application/json'});
     state.editing=false; renderResult(true);
   } catch (e) { error(e.message); }
@@ -137,7 +142,7 @@ const where = ({page,location}) => `Photo ${page} · ${location}`;
 function evidence(result) {
   const u=result.understanding;
   const items = node('details','evidence',node('summary',null,'See what Page to Lesson found'));
-  const tags=[u.subject,u.language,`Topic confidence: ${u.confidence}`].filter(Boolean);
+  const tags=[u.subject,u.language,...(result.educationalIntent?[]:[`Topic confidence: ${u.confidence}`])].filter(Boolean);
   items.append(node('div','tag-row',...tags.map(tag=>node('span','tag',tag))));
   function section(label, list, render) { if(list.length) items.append(node('h4',null,label),...list.map(render)); }
   const snippet=({region,text})=>node('div',null,node('p',null,where(region)),node('pre',null,text));
@@ -156,7 +161,7 @@ function questionForm(question, action, label='Continue') {
   const area=node('textarea'); area.id='answer'; area.rows=2; area.maxLength=280; area.required=true; area.placeholder='Type a short answer…';
   const submit=node('button','btn primary',label,icon('arrow')); submit.type='submit';
   form.append(prompt,area,node('div','button-row',submit));
-  form.onsubmit=(e)=>{e.preventDefault(); if (area.value.trim()) resolve({action,value:area.value.trim()}); else area.focus();}; return form;
+  form.onsubmit=(e)=>{e.preventDefault(); if (area.value.trim()) { if(action==='learning_goal')readPhotos(area.value.trim());else resolve({action,value:area.value.trim()}); } else area.focus();}; return form;
 }
 function renderResult(focus = false) {
   const result=state.result, draft=state.draft, u=result.understanding;
@@ -173,7 +178,17 @@ function renderResult(focus = false) {
   const actions=(...buttons)=>card.append(node('div','button-row',...buttons));
   const heading=(kicker,title)=>{const h=node('h3','result-title',title);h.tabIndex=-1;card.append(node('p','result-kicker',kicker),h);};
   const edit=()=>{state.editing=true;renderResult();$('answer').focus();};
-  if (confirmed) {
+  if (['clarify_intent','unrelated'].includes(kind)) {
+    heading('Find a learning goal',result.source==='ocr-only'?'Picture reader unavailable':kind==='unrelated'?'Let’s find something to learn':'What would you like to learn?');
+    if(result.source==='ocr-only') {
+      card.append(node('p','result-summary',result.next.question));actions(btn('Try reading again',()=>readPhotos(state.learningIntent),'primary'),btn('Choose different photos',back));
+    } else {
+      if(kind==='unrelated')card.append(node('p','result-summary',result.next.question));
+      const goal=questionForm(kind==='unrelated'?'Is there something in this picture you want to learn about?':result.next.question,'learning_goal','Check learning goal');
+      goal.querySelector('textarea').maxLength=240;
+      card.append(goal);actions(btn('Choose different photos',back,'secondary','camera'));
+    }
+  } else if (confirmed) {
     heading('All set',draft.focus.topic);
     if (draft.focus.summary) card.append(node('p','result-summary',draft.focus.summary));
     card.append(node('p','result-note','Thanks for checking! You can save your page summary or start with another page.'));
@@ -218,8 +233,8 @@ function renderResult(focus = false) {
   }
   if (draft?.childClarifications.length) card.append(node('p','result-note draft-note','Your note is included as your clarification, not as text read from the photo.'));
   const summary=evidence(result);
-  const isReadable=kind!=='replace';
-  $('result').replaceChildren(card,...(isReadable?[summary]:[]),...(!confirmed && kind!=='replace' && kind!=='clarify_section'?[node('div','result-bottom',btn('Back to photos',back))]:[]));
+  const isReadable=!['replace','clarify_intent','unrelated'].includes(kind);
+  $('result').replaceChildren(card,...(isReadable?[summary]:[]),...(!confirmed && isReadable && kind!=='clarify_section'?[node('div','result-bottom',btn('Back to photos',back))]:[]));
   if (confirmed) {
     const clarifyFocus = () => {
       state.draft = { status:'awaiting_focus', focus:null, childClarifications:draft.childClarifications };
@@ -234,7 +249,7 @@ function renderResult(focus = false) {
 async function capabilities() {
   try {
     const response=await fetch('/api/capabilities');
-    if(response.ok) { const caps=await response.json(); state.vision=caps.vision; state.teaching=caps.teaching; }
+    if(response.ok) { const caps=await response.json(); state.vision=caps.vision; state.teaching=caps.teaching; state.educationalGate=caps.educationalGate===true; $('learning-intent-field').hidden=!state.educationalGate; }
   } catch {}
   $('privacy-provider').hidden=state.vision!==true;
   $('guide-reader').textContent=state.vision===true?'Photos go to the configured AI provider for reading. Please keep names and other personal details out of the picture.':state.vision===false?'This workspace currently uses local English text reading. You can still choose and confirm your own topic.':'Only upload learning material without personal details.';

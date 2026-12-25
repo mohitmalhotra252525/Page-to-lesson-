@@ -11,5 +11,5 @@ export function reportCard(report,t,h,button){
     h('div','pt-report-counts',h('span',null,h('strong',null,String(report.activitiesCompleted.length)),t.activities),h('span',null,h('strong',null,String(report.hintsUsed)),t.hints)),
     h('ul','pt-concepts',...report.concepts.map(c=>h('li',`pt-concept pt-status-${c.status}`,h('div',null,h('strong',null,c.name),h('span','pt-status-label',t.status[c.status])),h('p',null,details[c.status]),c.improvedWithSupport?h('p','pt-improved',t.improved):null))),
     h('div','pt-next',h('strong',null,t.next),h('p',null,`${nextText}${focus?` · ${focus.name}`:''}`)),
-    button(t.download,()=>downloadJson(report,'pagepal-learning-report.json'),'pp-secondary'));
+    button(t.download,()=>downloadJson(report,'page-to-lesson-learning-report.json'),'pp-secondary'));
 }
