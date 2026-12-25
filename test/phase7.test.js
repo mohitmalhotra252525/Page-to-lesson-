@@ -108,11 +108,14 @@ test('optional measured-price guard limits new work after a metered threshold or
 });
 
 test('named staging branch does not run the legacy app without Preview-only security configuration',async()=>{
- const {previewBlockReason}=await import('../src/staging.js');
+ const {previewSetupIssue}=await import('../src/staging.js');
  const branch={VERCEL_GIT_COMMIT_REF:'phase-7-staging'};
  const configured={...env,...branch,VERCEL_ENV:'preview',PAGEPAL_STAGE_TLS:'1',PAGEPAL_STAGE_ACCESS:'a sufficiently long fake password'};
- assert.equal(previewBlockReason({...env,VERCEL_GIT_COMMIT_REF:'main',VERCEL_ENV:'production'}),null);
- assert.match(previewBlockReason({...configured,VERCEL_ENV:'production'}),/Preview only/);
- assert.match(previewBlockReason({...configured,PAGEPAL_STAGE_ACCESS:undefined}),/not complete/);
- assert.equal(previewBlockReason(configured),null);
+ assert.equal(previewSetupIssue({...env,VERCEL_GIT_COMMIT_REF:'main',VERCEL_ENV:'production'}),null);
+ assert.match(previewSetupIssue({...configured,VERCEL_ENV:'production'}).error,/Preview only/);
+ const report=previewSetupIssue({...configured,PAGEPAL_STAGE_ACCESS:'private-test-marker'});
+ assert.match(report.error,/not complete/);
+ assert.deepEqual(report.check.map(x=>x.variable),['PAGEPAL_STAGE_ACCESS']);
+ assert.doesNotMatch(JSON.stringify(report),/private-test-marker|fake unit-test secret/);
+ assert.equal(previewSetupIssue(configured),null);
 });

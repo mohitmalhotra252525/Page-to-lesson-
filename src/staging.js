@@ -94,9 +94,15 @@ export function staging(env,clock=Date.now){
 
 // A Git push can create the first Preview before its secrets have been set.
 // This named staging branch must never silently fall back to the legacy app.
-export function previewBlockReason(env){
+export function previewSetupIssue(env){
  if(env.VERCEL_GIT_COMMIT_REF!=='phase-7-staging')return null;
- if(env.VERCEL_ENV!=='preview')return 'This branch is for a protected Preview only.';
- if(env.PAGEPAL_PHASE7!=='1'||env.PAGEPAL_STAGE_TLS!=='1'||(env.PAGEPAL_STAGE_SECRET??'').length<32||(env.PAGEPAL_STAGE_ACCESS??'').length<24)return 'Protected Preview setup is not complete yet.';
- return null;
+ if(env.VERCEL_ENV!=='preview')return {error:'This branch is for a protected Preview only.'};
+ const checks=[
+  ['PAGEPAL_PHASE7',env.PAGEPAL_PHASE7==='1','Set the value to 1.'],
+  ['PAGEPAL_STAGE_TLS',env.PAGEPAL_STAGE_TLS==='1','Set the value to 1.'],
+  ['PAGEPAL_STAGE_SECRET',(env.PAGEPAL_STAGE_SECRET??'').length>=32,'Set a random secret of at least 32 characters.'],
+  ['PAGEPAL_STAGE_ACCESS',(env.PAGEPAL_STAGE_ACCESS??'').length>=24,'Set a different random password of at least 24 characters.'],
+ ];
+ const check=checks.filter(([,valid])=>!valid).map(([variable,,hint])=>({variable,hint}));
+ return check.length?{error:'Protected Preview setup is not complete yet.',check}:null;
 }
