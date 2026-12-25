@@ -9,7 +9,7 @@ const formats = new Set(['jpeg','png','webp']);
 const fileTypes = new Set(['image/jpeg','image/png','image/webp','application/octet-stream','']);
 const inputOptions = { limitInputPixels: LIMITS.pixels, failOn: 'warning' };
 
-export async function prepareImage(file, page) {
+export async function prepareImage(file, page, { allowSmallWithVision = false } = {}) {
   if (!fileTypes.has(file.type)) throw new SafeError(415, `Photo ${page}: please choose a JPG, PNG or WebP image.`);
   if (!file.size || file.size > LIMITS.bytes) throw new SafeError(413, `Photo ${page}: use an image smaller than or equal to 8 MB.`);
   try {
@@ -27,8 +27,13 @@ export async function prepareImage(file, page) {
     const { data, info } = await cleaned.clone().resize({ width: 850, height: 850, fit: 'inside', withoutEnlargement: true }).greyscale().raw().toBuffer({ resolveWithObject: true });
     const issues = [];
     const add = (code, severity, detail) => issues.push({ code, severity, detail, region: { page, location: 'whole photo' } });
-    if (Math.min(width, height) < 320 || Math.max(width, height) < 450) add('low_resolution', 'unreadable', 'This photo is too small to read. Try taking a closer photo.');
-    else if (Math.min(width, height) < 600) add('low_resolution', 'partial', 'The small details may be hard to see. Try moving a little closer.');
+    const shortEdge = Math.min(width, height), longEdge = Math.max(width, height);
+    const belowLocalMinimum = shortEdge < 320 || longEdge < 450;
+    // Small crops can still have crisp, large lettering. With vision available,
+    // let the reader check actual content unless the image is thumbnail-sized.
+    const smallImageReview = belowLocalMinimum && allowSmallWithVision && shortEdge >= 96 && longEdge >= 160;
+    if (belowLocalMinimum && !smallImageReview) add('low_resolution', 'unreadable', `This photo is too small to read (${width} × ${height} pixels). Upload the original image or take a closer photo.`);
+    else if (shortEdge < 600) add('low_resolution', 'partial', 'The small details may be hard to see. Try uploading the original image or moving a little closer.');
     const hist = new Uint32Array(256);
     for (const val of data) hist[val]++;
     const percentile = (p) => { let sum = 0; for (let i = 0; i < hist.length; i++) { sum += hist[i]; if (sum >= p * data.length) return i; } return 255; };
@@ -51,7 +56,7 @@ export async function prepareImage(file, page) {
       if (edges > count * .0005 && sum / edges < 47) add('blur', 'partial', 'The page looks fuzzy. Hold still and tap the page to focus before taking the photo.');
     }
     const buffer = await cleaned.resize({ width: 2000, height: 2000, fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 87 }).toBuffer();
-    return { page, buffer, width, height, exifNormalized: (meta.orientation ?? 1) !== 1, issues };
+    return { page, buffer, width, height, smallImageReview, exifNormalized: (meta.orientation ?? 1) !== 1, issues };
   } catch (error) {
     if (error instanceof SafeError) throw error;
     throw new SafeError(415, `Photo ${page} couldn’t be opened. Choose a different JPG, PNG or WebP image under 32 megapixels.`);

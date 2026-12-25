@@ -18,7 +18,7 @@ function nextStep(result, quality, hasReadablePage) {
 
 export async function analyzeFiles(files, { ocr, vision }) {
   const images = [];
-  for (const [i, file] of files.entries()) images.push(await prepareImage(file, i+1));
+  for (const [i, file] of files.entries()) images.push(await prepareImage(file, i+1, { allowSmallWithVision: !!vision }));
   const eligible = (image) => !image.issues.some((x) => x.severity === 'unreadable');
   const preflight = images.filter(eligible);
   if (vision && preflight.length) {
@@ -30,7 +30,6 @@ export async function analyzeFiles(files, { ocr, vision }) {
   try { extracted = await ocr.read(readable); } catch {
     if (!vision) throw new SafeError(503, 'The text reader needs a moment. Please try your photos again.');
   }
-  const quality = images.map(({ buffer, ...metadata }) => metadata);
   let result;
   if (!readable.length) result = { assessment:'unreadable' };
   else if (vision) {
@@ -41,6 +40,14 @@ export async function analyzeFiles(files, { ocr, vision }) {
     result = { assessment:'ambiguous', recognizedText:credible.map(p => ({ text:p.text.slice(0,6000), region:{ page:p.page, location:'detected text' } })) };
   }
   const normalized = understanding.parse(result);
+  const quality = images.map(({ buffer, smallImageReview, ...metadata }) => {
+    // Drop only our provisional size warning when vision independently found
+    // clear, attributable text. Preserve every provider or other local warning.
+    const hasClearText = smallImageReview && normalized.assessment === 'clear' && normalized.confidence === 'high' &&
+      normalized.recognizedText.some(({ region, text }) => region.page === metadata.page && (text.match(/[\p{L}\p{N}]/gu)?.length ?? 0) >= 12);
+    if (hasClearText) metadata.issues = metadata.issues.filter((issue, index) => index !== 0 || issue.code !== 'low_resolution' || issue.severity !== 'partial');
+    return metadata;
+  });
   return analysis.parse({ schemaVersion:VERSION, source:vision?'vision+ocr':'ocr-only', quality,
     // The model-assisted output keeps the transcribed passages, not the raw OCR draft.
     ocr:vision?[]:extracted.map(p => ({...p, text:p.confidence >= 65?p.text:''})), understanding:normalized, next:nextStep(normalized,quality,!!readable.length) });

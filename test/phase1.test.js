@@ -61,6 +61,41 @@ test('unreadable photo never invokes OCR or vision; a retake is required',async(
   assert.equal(a.next.kind,'replace'); assert.equal(a.understanding.topic,null); assert.throws(()=>workflow(a,'confirm'),{status:400});
 });
 
+test('small but potentially readable crops reach vision instead of being rejected by dimensions',async()=>{
+  const photo=file(await fixture('printed',{width:300}));
+  const run=async (vision,ocr=quietOcr)=>analyzeFiles([photo],{vision,ocr});
+  const log=[];
+  const a=await run(provider(clear,[],log));
+  assert.deepEqual(log,['quality','interpret']);
+  assert.equal(a.quality[0].width,300);
+  assert.equal(a.quality[0].issues.length,0);
+  assert.equal(a.understanding.recognizedText[0].text,'Tree rings help researchers date old wood.');
+  assert.equal(a.next.kind,'confirm');
+  const offline=await run(null);
+  assert.equal(offline.next.kind,'replace');
+  assert.equal(offline.quality[0].issues[0].severity,'unreadable');
+  const noText=await run(provider({...clear,recognizedText:[]}));
+  assert.equal(noText.next.kind,'clarify_section');
+  const warning={code:'low_resolution',region:region(1),severity:'partial',detail:'Only the headline is visible.'};
+  const withWarning=await run(provider(clear,[warning]));
+  assert.equal(withWarning.next.kind,'clarify_section');
+  assert.deepEqual(withWarning.quality[0].issues.map(x=>x.detail),[warning.detail]);
+});
+
+test('truly tiny thumbnails and small photos vision cannot read still require a retake',async()=>{
+  const log=[];
+  const tiny=await analyzeFiles([file(await fixture('printed',{width:120}))],{vision:provider(clear,[],log),ocr:quietOcr});
+  assert.deepEqual(log,[]);
+  assert.equal(tiny.next.kind,'replace');
+  assert.match(tiny.quality[0].issues[0].detail,/120 × 80 pixels/);
+  const unresolved=await analyzeFiles([file(await fixture('printed',{width:300}))],{
+    vision:provider({...clear,assessment:'unreadable',confidence:'low',topic:null,summary:null,recognizedText:[]},[],log),ocr:quietOcr
+  });
+  assert.deepEqual(log,['quality','interpret']);
+  assert.equal(unresolved.next.kind,'replace');
+  assert.deepEqual(unresolved.understanding.recognizedText,[]);
+});
+
 test('unfamiliar topic uses preflight → OCR → vision, then supports confirmation and a correction',async()=>{
   const log=[];
   const a=await analyze(['printed'],provider(clear,[],log),{read:async()=>{log.push('ocr');return [{page:1,text:'Tree rings',confidence:90}];}});
