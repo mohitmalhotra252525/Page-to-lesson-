@@ -190,13 +190,23 @@ function renderResult(focus = false) {
       actions(btn('Yes, that’s right',()=>resolve({action:'confirm'}),'primary','check'),btn('Not quite',edit));
     }
   } else if (!draft && (kind==='replace' || kind==='clarify_section')) {
-    heading('Photo check',kind==='replace'?'Let’s try another photo':'One part is hard to read');
+    const snippets=[...u.recognizedText,...u.math,...u.questions];
+    const firstText=snippets[0]?.text ?? u.diagrams[0]?.description ?? null;
+    const canShowRead=kind==='clarify_section' && Boolean(firstText || u.tables.length);
+    heading('Photo check',kind==='replace'?'Let’s try another photo':canShowRead?'Here’s what I could read':'One part is hard to read');
+    if (canShowRead) {
+      if (u.topic) card.append(node('p','result-summary',node('strong',null,'Detected topic: '),u.topic));
+      if (u.summary) card.append(node('p','result-summary',u.summary));
+      if (firstText) card.append(node('p','result-note',node('strong',null,u.recognizedText.length?'Read from your photo: ':'Visible detail: '),firstText.length>360?`${firstText.slice(0,360).trimEnd()}…`:firstText));
+      card.append(node('p','result-note','This is a partial read. I haven’t filled in details I couldn’t see.'));
+    }
     const issues=result.quality.flatMap(p=>p.issues);
     const notes=issues.length?issues:u.uncertainSections;
     if (notes.length) card.append(node('ul','issue-list',...notes.slice(0,3).map(i=>node('li',null,`${where(i.region)}: ${i.detail}`))));
     if (correction) card.append(questionForm(result.next.question,'explain'));
-    else card.append(node('p','result-question',result.next.question));
-    actions(btn('Change photos',back,'primary','camera'),kind==='clarify_section'&&!correction?btn('Tell Page to Lesson what it says',edit):null);
+    else card.append(node('p','result-question',canShowRead?'Want me to check the missing details? Add a clearer photo.':result.next.question));
+    actions(canShowRead&&!correction?btn('Save partial scan',()=>download(result),'primary'):null,
+      btn('Change photos',back,canShowRead?'secondary':'primary','camera'),kind==='clarify_section'&&!correction?btn(canShowRead?'Add an optional note':'Tell Page to Lesson what it says',edit):null);
   } else if ((kind==='choose_topic' || focusNeeded) && u.candidateTopics.length>1 && !correction) {
     heading('Pick a focus','There’s more than one topic');
     card.append(node('p','result-question','Which topic would you like to explore?'),node('div','topic-options',...u.candidateTopics.map((t)=>btn(t.title,()=>resolve({action:'choose',value:t.title}),'secondary','arrow'))));

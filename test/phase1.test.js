@@ -82,6 +82,15 @@ test('small but potentially readable crops reach vision instead of being rejecte
   assert.deepEqual(withWarning.quality[0].issues.map(x=>x.detail),[warning.detail]);
 });
 
+test('an advisory size warning does not block confirmation when vision reads a small page clearly',async()=>{
+  const photo=file(await fixture('printed',{width:540}));
+  const prepared=await prepareImage(photo,1);
+  assert.equal(prepared.issues[0].severity,'partial');
+  const a=await analyzeFiles([photo],{vision:provider(clear),ocr:quietOcr});
+  assert.equal(a.next.kind,'confirm');
+  assert.equal(a.quality[0].issues.length,0);
+});
+
 test('truly tiny thumbnails and small photos vision cannot read still require a retake',async()=>{
   const log=[];
   const tiny=await analyzeFiles([file(await fixture('printed',{width:120}))],{vision:provider(clear,[],log),ocr:quietOcr});

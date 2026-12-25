@@ -31,8 +31,9 @@ export async function prepareImage(file, page, { allowSmallWithVision = false } 
     const belowLocalMinimum = shortEdge < 320 || longEdge < 450;
     // Small crops can still have crisp, large lettering. With vision available,
     // let the reader check actual content unless the image is thumbnail-sized.
-    const smallImageReview = belowLocalMinimum && allowSmallWithVision && shortEdge >= 96 && longEdge >= 160;
-    if (belowLocalMinimum && !smallImageReview) add('low_resolution', 'unreadable', `This photo is too small to read (${width} × ${height} pixels). Upload the original image or take a closer photo.`);
+    const canReview = allowSmallWithVision && shortEdge >= 96 && longEdge >= 160;
+    const smallImageReview = canReview && shortEdge < 600;
+    if (belowLocalMinimum && !canReview) add('low_resolution', 'unreadable', `This photo is too small to read (${width} × ${height} pixels). Upload the original image or take a closer photo.`);
     else if (shortEdge < 600) add('low_resolution', 'partial', 'The small details may be hard to see. Try uploading the original image or moving a little closer.');
     const hist = new Uint32Array(256);
     for (const val of data) hist[val]++;
