@@ -57,6 +57,7 @@ export function createServer({ ocr = localOcr(), vision = visionProvider(), teac
         'Content-Security-Policy':"default-src 'self'; img-src 'self' blob: data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'" });
       res.end(type.startsWith('application/json')? JSON.stringify(payload):payload);
     }
+    const started=performance.now();
     let path;
     try {
       const url = new URL(req.url, 'http://app.local');
@@ -119,6 +120,9 @@ export function createServer({ ocr = localOcr(), vision = visionProvider(), teac
       }
       req.resume(); return send(404,{ error:'That page isn’t here.' });
     } catch (error) {
+      if(process.env.VERCEL_ENV==='preview'&&path==='/api/lesson-plan'&&error instanceof SafeError&&error.code==='grounding_or_scene_validation'){
+        console.warn(JSON.stringify({component:'lesson_planning',reason:'grounding_or_scene_validation',ms:Math.round(performance.now()-started)}));
+      }
       if (res.destroyed || res.headersSent) return;
       if (error instanceof FamilyError) { req.resume(); return send(error.status,{error:error.message,code:error.code}); }
       if (error instanceof SafeError) return send(error.status,{ error:error.message });

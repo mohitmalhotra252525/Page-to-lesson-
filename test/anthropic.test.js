@@ -52,3 +52,38 @@ test('native Anthropic rejects incomplete or invalid output safely; a missing cr
   await assert.rejects(reader.inspect([]),e=>e.status===502&&!/Fixture private|fixture-only/.test(e.message));
  }
 });
+
+test('a single fenced planner reply works without a second request or relaxing evidence requirements',async()=>{
+ const item=material.geometry;
+ let calls=0;
+ const provider=teachingProvider(env,async(url,options)=>{
+  calls++;
+  const body=inspect(url,options);
+  const input=JSON.parse(body.messages[0].content[0].text);
+  return new Response(JSON.stringify({stop_reason:'end_turn',content:[{type:'text',text:'```json\n'+JSON.stringify(mockReply(input,item))+'\n```'}]}));
+ });
+ const result=await planLesson({confirmed:makeConfirmed(item),runtime:'pagepal.scene.v2'},provider);
+ assert.equal(result.status,'ready');assert.equal(result.plan.topic,item.topic);assert.equal(calls,1);
+});
+
+test('planner preview diagnostics separate failure types without logging private payloads',async t=>{
+ const warn=t.mock.method(console,'warn',()=>{});
+ const reply=text=>new Response(JSON.stringify({stop_reason:'end_turn',content:[{type:'text',text}]}));
+ const examples=[
+  [()=>new Response('Private fixture text',{status:429}),'provider_http',429],
+  [()=>{throw new DOMException('Private fixture exception','TimeoutError');},'timeout'],
+  [()=>answer({},'max_tokens'),'output_limit'],
+  [()=>reply('text before ```json\n{}\n```'),'invalid_json'],
+  [()=>reply('{"private":"fixture-value"}'),'invalid_plan_schema'],
+ ];
+ for(const [fetcher,reason,status] of examples){
+  const provider=teachingProvider({...env,VERCEL_ENV:'preview'},async()=>fetcher());
+  await assert.rejects(provider.generate({private:'fixture-prompt'}),e=>e.status===502&&e.message.includes('Your page summary is still here'));
+  const logged=warn.mock.calls.at(-1).arguments[0];
+  assert.doesNotMatch(logged,/fixture|Private/);
+  const record=JSON.parse(logged);assert.equal(record.reason,reason);assert.equal(record.providerStatus,status);assert.ok(Number.isInteger(record.ms));
+ }
+ assert.equal(warn.mock.callCount(),examples.length);
+ const provider=teachingProvider({...env,VERCEL_ENV:'production'},async()=>examples[0][0]());
+ await assert.rejects(provider.generate({}),{status:502});assert.equal(warn.mock.callCount(),examples.length);
+});

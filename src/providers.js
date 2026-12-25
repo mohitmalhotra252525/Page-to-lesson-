@@ -1,3 +1,4 @@
+import { access } from 'node:fs/promises';
 import { createWorker } from 'tesseract.js';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
@@ -6,6 +7,8 @@ import { anthropicMessages } from './anthropic.js';
 import { SafeError } from './images.js';
 
 const require = createRequire(import.meta.url);
+// Verify the dynamically selected packaged LSTM binaries before starting the worker.
+const lstmCores=['lstm','simd-lstm','relaxedsimd-lstm'];
 export function localOcr() {
   return {
     async read(images) {
@@ -14,6 +17,8 @@ export function localOcr() {
       let timedOut = false;
       let timer;
       const operation = (async () => {
+        await Promise.all(lstmCores.map(core=>access(require.resolve(`tesseract.js-core/tesseract-core-${core}`).replace(/\.js$/, '.wasm'))));
+        if (timedOut) return [];
         worker = await createWorker('eng', 1, { langPath: join(dirname(require.resolve('@tesseract.js-data/eng/package.json')), '4.0.0_best_int'), cacheMethod: 'none' });
         if (timedOut) return [];
         const output = [];
