@@ -78,12 +78,12 @@ test('planner preview diagnostics separate failure types without logging private
  ];
  for(const [fetcher,reason,status] of examples){
   const provider=teachingProvider({...env,VERCEL_ENV:'preview'},async()=>fetcher());
-  await assert.rejects(provider.generate({private:'fixture-prompt'}),e=>e.status===502&&e.message.includes('Your page summary is still here'));
+  await assert.rejects(provider.generate({private:'fixture-prompt'}),e=>e.status===502&&e.message.includes('Your page summary is still here')&&e.message.includes(`Preview: anthropic/${reason}${status?`/${status}`:''}`)&&!/fixture|Private/.test(e.message));
   const logged=warn.mock.calls.at(-1).arguments[0];
   assert.doesNotMatch(logged,/fixture|Private/);
   const record=JSON.parse(logged);assert.equal(record.reason,reason);assert.equal(record.providerStatus,status);assert.ok(Number.isInteger(record.ms));
  }
  assert.equal(warn.mock.callCount(),examples.length);
  const provider=teachingProvider({...env,VERCEL_ENV:'production'},async()=>examples[0][0]());
- await assert.rejects(provider.generate({}),{status:502});assert.equal(warn.mock.callCount(),examples.length);
+ await assert.rejects(provider.generate({}),e=>e.status===502&&!e.message.includes('Preview:'));assert.equal(warn.mock.callCount(),examples.length);
 });

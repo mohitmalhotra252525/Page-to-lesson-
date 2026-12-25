@@ -31,9 +31,9 @@ test('hosting includeFiles packages the dynamically selected OCR binaries',async
   const {readFile,access}=await import('node:fs/promises');
   const {createRequire}=await import('node:module');
   const config=JSON.parse(await readFile(new URL('../vercel.json',import.meta.url),'utf8'));
-  assert.match(config.functions['server.js'].includeFiles,/node_modules\/tesseract\.js-core\/\*lstm\.wasm/);
+  assert.match(config.functions['server.js'].includeFiles,/node_modules\/tesseract\.js-core\/\*\.wasm/);
   const require=createRequire(import.meta.url);
-  for(const suffix of ['lstm','simd-lstm','relaxedsimd-lstm'])await access(require.resolve(`tesseract.js-core/tesseract-core-${suffix}`).replace(/\.js$/,'.wasm'));
+  for(const suffix of ['','-simd','-relaxedsimd','-lstm','-simd-lstm','-relaxedsimd-lstm'])await access(require.resolve(`tesseract.js-core/tesseract-core${suffix}`).replace(/\.js$/,'.wasm'));
 });
 
 test('the main-based preview build refuses Vercel Production', {timeout:10000}, async () => {

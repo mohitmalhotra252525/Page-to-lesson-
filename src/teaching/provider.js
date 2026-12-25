@@ -19,6 +19,7 @@ function previewFailure(env,provider,error,start){
     :error?.name==='TimeoutError'||error?.name==='AbortError'?'timeout':'transport_error';
   const providerStatus=reason==='provider_http'&&Number.isInteger(error.status)&&error.status>=400&&error.status<=599?error.status:undefined;
   console.warn(JSON.stringify({component:'lesson_planning',provider,reason,ms:Math.round(performance.now()-start),providerStatus}));
+  return ` (Preview: ${provider}/${reason}${providerStatus?`/${providerStatus}`:''})`;
 }
 
 export function teachingProvider(env=process.env, fetcher=fetch) {
@@ -48,11 +49,13 @@ export function teachingProvider(env=process.env, fetcher=fetch) {
       const raw=await response.text();
       if(raw.length>1024*1024) throw new ModelReplyError('reply_too_large');
       const reply=parseModelJson(raw),choice=reply?.choices?.[0];
-      if(!choice?.message?.content || choice.message.refusal || choice.finish_reason==='length') throw new Error('Incomplete response');
-      return validator.parse(JSON.parse(choice.message.content));
+      if(choice?.finish_reason==='length')throw new ModelReplyError('output_limit');
+      if(choice?.message?.refusal)throw new ModelReplyError('provider_refusal');
+      if(!choice?.message?.content)throw new ModelReplyError('missing_text');
+      return validator.parse(parseModelJson(choice.message.content,{allowSingleFence:true}));
     } catch(error) {
-      previewFailure(env,claude?'anthropic':'compat',error,start);
-      throw new SafeError(502,'The teaching planner couldn’t make a reliable plan this time. Your page summary is still here.');
+      const diagnostic=previewFailure(env,claude?'anthropic':'compat',error,start)??'';
+      throw new SafeError(502,'The teaching planner couldn’t make a reliable plan this time. Your page summary is still here.'+diagnostic);
     }
   }};
 }

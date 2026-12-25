@@ -122,6 +122,7 @@ export function createServer({ ocr = localOcr(), vision = visionProvider(), teac
     } catch (error) {
       if(process.env.VERCEL_ENV==='preview'&&path==='/api/lesson-plan'&&error instanceof SafeError&&error.code==='grounding_or_scene_validation'){
         console.warn(JSON.stringify({component:'lesson_planning',reason:'grounding_or_scene_validation',ms:Math.round(performance.now()-started)}));
+        return send(502,{error:error.message+' (Preview: grounding_or_scene_validation)'});
       }
       if (res.destroyed || res.headersSent) return;
       if (error instanceof FamilyError) { req.resume(); return send(error.status,{error:error.message,code:error.code}); }

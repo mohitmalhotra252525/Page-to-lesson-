@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "server.js": {
-      "includeFiles": "{public/**,node_modules/@tesseract.js-data/eng/4.0.0_best_int/**,node_modules/tesseract.js-core/*lstm.wasm}",
+      "includeFiles": "{public/**,node_modules/@tesseract.js-data/eng/4.0.0_best_int/**,node_modules/tesseract.js-core/*.wasm}",
       "maxDuration": 90
     }
   }
