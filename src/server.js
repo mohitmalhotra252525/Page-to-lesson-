@@ -155,6 +155,9 @@ export function createServer({ ocr = localOcr(), vision, teaching, maxActive = 2
       }
       req.resume(); return send(404,{ error:'That page isn’t here.' });
     } catch (error) {
+      if(stageEnv.VERCEL_ENV==='preview'&&path==='/api/lesson-plan'&&error instanceof SafeError&&error.code==='grounding_or_scene_validation'){
+        console.warn(JSON.stringify({component:'lesson_planning',reason:'grounding_or_scene_validation',ms:Math.round(performance.now()-start)}));
+      }
       if (res.destroyed || res.headersSent) return;
       if(stage && path==='/api/resolve')stage.log('clarification','rejected');
       if(stage && path==='/api/analyze')stage.log('upload','rejected');

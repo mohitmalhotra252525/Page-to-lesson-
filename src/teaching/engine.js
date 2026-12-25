@@ -187,6 +187,8 @@ export async function planLesson(raw, provider) {
     });
     return result({status:'ready',plan});
   } catch {
-    throw new SafeError(502,'The teaching planner’s result couldn’t be verified. Please try again or check the source page.');
+    const error=new SafeError(502,'The teaching planner’s result couldn’t be verified. Please try again or check the source page.');
+    error.code='grounding_or_scene_validation';
+    throw error;
   }
 }
