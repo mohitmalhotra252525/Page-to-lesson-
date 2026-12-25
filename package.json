@@ -1,0 +1,27 @@
+{
+  "name": "pagepal",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "test:browser": "node test/browser-smoke.mjs",
+    "test:teaching-browser": "node test/teaching-browser.mjs",
+    "test:teaching-live": "node --env-file-if-exists=.env test/teaching-live.mjs",
+    "test:player-browser": "node test/player-browser.mjs",
+    "test:teacher-browser": "node test/teacher-browser.mjs",
+    "test:parent-browser": "node test/parent-browser.mjs"
+  },
+  "description": "Private educational image understanding, Phase 1",
+  "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "better-sqlite3": "^11.10.0",
+    "sharp": "^0.35.6",
+    "tesseract.js": "^7.0.0",
+    "zod": "^4.6.7"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.19"
+  }
+}

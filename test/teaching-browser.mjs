@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { fixture } from './fixtures.js';
+import { createServer } from '../src/server.js';
+import { mockReply } from './teaching-fixtures.js';
+const { chromium }=await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+let counter=0;
+const teaching={generate:async input=>{
+  if(++counter===1)return {status:'clarification_required',notice:{reason:'focus_mismatch',action:'adjust_focus',question:'Which part about tree rings should we use?',evidenceIds:['s1']}};
+  return mockReply(input,{topic:'Dating wood with tree rings',text:'Tree rings help researchers date old wood.',strategy:'comparison',kind:'choose',labels:['Wide rings','Narrow rings']});
+}};
+const server=createServer({teaching,vision:null});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const browser=await chromium.launch({args:['--no-sandbox']});
+try {
+  const page=await browser.newPage({viewport:{width:390,height:844},acceptDownloads:true});
+  page.setDefaultTimeout(12000);
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(`http://127.0.0.1:${server.address().port}/`,{waitUntil:'networkidle'});
+  await page.locator('#files').setInputFiles({name:'printed.jpg',mimeType:'image/jpeg',buffer:await fixture('printed')});
+  await page.getByRole('button',{name:'Read my photos'}).click();
+  await page.getByLabel('What would you like to understand about this page?').fill('Wood');
+  await page.getByRole('button',{name:'Review my topic'}).click();
+  await page.getByRole('button',{name:'Yes, that’s right'}).click();
+  await page.getByRole('button',{name:'Create lesson plan'}).click();
+  await page.getByText('Which part about tree rings should we use?').waitFor();
+  await page.getByRole('button',{name:'Review the topic'}).click();
+  await page.getByLabel('What would you like to understand about this page?').fill('Dating wood with tree rings');
+  await page.getByRole('button',{name:'Review my topic'}).click();
+  await page.getByRole('button',{name:'Yes, that’s right'}).click();
+  await page.getByLabel('Lesson language').selectOption('en');
+  await page.getByRole('button',{name:'Create lesson plan'}).click();
+  await page.getByRole('heading',{name:'Planned steps'}).waitFor();
+  await page.getByText('This is a plan preview, not a playable lesson.').waitFor();
+  const downloading=page.waitForEvent('download');
+  await page.getByRole('button',{name:'Save lesson plan'}).click();
+  const saved=await downloading;
+  const plan=JSON.parse(await readFile(await saved.path(),'utf8'));
+  assert.equal(plan.topic,'Dating wood with tree rings');assert.equal(saved.suggestedFilename(),'pagepal-lesson-plan.json');
+  assert.equal(plan.lesson.steps[1].interaction.kind,'choose');assert.equal(counter,2);assert.deepEqual(errors,[]);
+  console.log('PASS Phase 2 Chromium: real OCR and confirmation, mocked planner clarification, existing topic correction, plan preview and JSON export');
+} finally {await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r));}

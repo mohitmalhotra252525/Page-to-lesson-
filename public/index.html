@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfaf7">
+  <title>Page to Lesson: Scan &amp; Study</title>
+  <meta name="description" content="Study from photos of homework and textbook pages. Choose what to learn and work through it step by step.">
+  <link rel="icon" href="/art/pagepal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/player/styles.css">
+  <script src="/app.js?v=child-tab-1" type="module"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 2.5c.5 5.4 2.7 7.6 8 8-5.3.5-7.5 2.7-8 8-.5-5.3-2.7-7.5-8-8 5.3-.4 7.5-2.6 8-8ZM19 14.5c.2 2.4 1.1 3.3 3.5 3.5-2.4.2-3.3 1.1-3.5 3.5-.2-2.4-1.1-3.3-3.5-3.5 2.4-.2 3.3-1.1 3.5-3.5Z"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 1.5-1.4 2.1-2.4 2.8-.4.3-.5.6-.5 1.2m0 3h.01"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M4 14v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7.5h4l1.5-2.8h7L17 7.5h4a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.3"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.4"/><path d="m4 18 5-5 3 3 4.2-4.2 4.8 4.8"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.6 1.6m10.8 10.8L19 19M5 19l1.6-1.6M17.4 6.6 19 5"/></symbol>
+    <symbol id="i-frame" viewBox="0 0 24 24"><path d="M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4m-6 0H5a2 2 0 0 1-2-2v-4"/><rect x="8" y="7" width="8" height="10" rx="1"/><path d="M10.5 11h3m-3 2.5h3"/></symbol>
+    <symbol id="i-focus" viewBox="0 0 24 24"><path d="M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4m-6 0H5a2 2 0 0 1-2-2v-4"/><circle cx="12" cy="12" r="3.3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.5" y="10" width="13" height="10.5" rx="2"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3m-3.5 4v2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.5 9c0 4.3-8.5 9-8.5 9S3.5 13.3 3.5 9A4.3 4.3 0 0 1 12 7.9 4.3 4.3 0 0 1 20.5 9Z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5m0 3.5h.01"/></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Page to Lesson home"><img src="/art/pagepal.svg" alt="" width="40" height="40"><span>Page to Lesson<span class="brand-dot">.</span></span></a>
+      <div class="pp-header-actions"><a class="help-btn pp-home-link" id="home-player" href="/play?demo=1">Lesson player</a><a class="help-btn pp-home-link family-top-link" href="/parents/preview-login">Parents</a>
+      <button class="help-btn" id="help" type="button"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg> How it works</button></div>
+    </div>
+  </header>
+  <main class="container"><p id="managed-info" class="pp-managed-label" hidden></p><p class="pp-managed-label"><a href="/join">Child ID · Connect this device</a></p>
+    <section class="hero" aria-labelledby="main-title">
+      <span class="hero-doodle doodle-left" aria-hidden="true"><svg viewBox="0 0 64 54"><path d="M29 3c1.5 15 7.5 21 23 23-15.5 1.5-21.5 7.5-23 23-1.5-15.5-7.5-21.5-23-23C21.5 24 27.5 18 29 3Z"/><path d="M55 2v12m-6-6h12"/></svg></span>
+      <span class="hero-doodle doodle-right" aria-hidden="true"><svg viewBox="0 0 84 55"><path d="M3 45c18 9 38-1 43-13C58 3 33 4 34 18c2 16 29 11 44-7m-17 1 17-1-3 16"/></svg></span>
+      <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> YOUR AI LEARNING BUDDY</div>
+      <h1 id="main-title">Let’s take a look at <em>your page<span>.</span></em></h1>
+      <p>A homework question, a tricky diagram, or a page from a book.<br class="desktop-break"> Just snap a photo and we’ll figure out what it’s about, together.</p>
+    </section>
+    <ol class="steps" aria-label="Your progress">
+      <li class="step current" aria-current="step"><span class="step-number">1</span><span>Upload photos</span></li>
+      <li class="step-line" aria-hidden="true"></li>
+      <li class="step"><span class="step-number">2</span><span>Understand</span></li>
+      <li class="step-line" aria-hidden="true"></li>
+      <li class="step"><span class="step-number">3</span><span>Confirm</span></li>
+    </ol>
+    <div class="workspace">
+      <section class="panel main-panel" aria-labelledby="upload-title">
+        <div class="panel-head">
+          <div class="panel-icon"><svg class="icon" aria-hidden="true"><use href="#i-photo"/></svg></div>
+          <div class="panel-head-text"><h2 id="upload-title">Add your photos</h2><p id="panel-subtitle">Start with one page, or add up to four related photos.</p></div>
+          <span class="count" id="count">0 / 4</span>
+        </div>
+        <div id="error" role="alert" hidden></div>
+        <div class="dropzone" id="dropzone">
+          <img class="upload-art" src="/art/upload.webp" alt="" width="116" height="100">
+          <h3>Drop your photos here</h3>
+          <p class="drop-sub">or choose how you’d like to add them</p>
+          <div class="button-row center">
+            <button class="btn primary" id="browse" type="button"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg> Choose photos</button>
+            <button class="btn secondary" id="camera" type="button"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> Take a photo</button>
+          </div>
+          <p class="file-hint">JPG, PNG or WebP <span aria-hidden="true">·</span> Up to 8 MB each</p>
+        </div>
+        <input type="file" id="files" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden>
+        <input type="file" id="capture" accept="image/*" capture="environment" hidden>
+        <input type="file" id="replacement" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden>
+        <div id="previews" class="previews" hidden></div>
+        <div id="upload-actions" class="upload-actions" hidden>
+          <div class="button-row">
+            <button class="btn secondary" id="add-more" type="button"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Add more</button>
+            <button class="btn secondary icon-btn" id="add-camera" type="button" title="Take a photo" aria-label="Take another photo"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></button>
+          </div>
+          <button class="btn primary" id="process" type="button">Read my photos <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div id="activity" role="status" aria-live="polite" hidden></div>
+        <div id="result" hidden></div>
+      </section>
+      <aside class="side-stack" aria-label="Photo tips and privacy">
+        <section class="panel tips" aria-labelledby="tips-title">
+          <div class="tips-kicker"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> QUICK TIPS</div>
+          <h2 id="tips-title">A great photo starts here</h2>
+          <ul>
+            <li><span class="tip-icon sun"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></span><div><strong>Find good light</strong><p>Bright light helps us see every detail.</p></div></li>
+            <li><span class="tip-icon frame"><svg class="icon" aria-hidden="true"><use href="#i-frame"/></svg></span><div><strong>Fit the whole page</strong><p>Keep all four corners in the photo.</p></div></li>
+            <li><span class="tip-icon focus"><svg class="icon" aria-hidden="true"><use href="#i-focus"/></svg></span><div><strong>Hold nice and steady</strong><p>Tap the page to focus before you snap.</p></div></li>
+          </ul>
+        </section>
+        <section class="privacy" aria-labelledby="privacy-title">
+          <span class="privacy-icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>
+          <div><h2 id="privacy-title">Your photos stay private</h2><p>No public links. Leave names and other personal details out of your photos.</p><p id="privacy-provider" hidden>Photos are sent to the configured AI provider for reading.</p></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer class="container footer"><span><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg> Made for curious minds.</span><span>One page at a time.</span></footer>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="guide-title"><span class="panel-icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span><button type="button" class="btn secondary icon-btn" id="close-guide" aria-label="Close help"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <h2 id="guide-title">How Page to Lesson works</h2>
+    <ol><li><strong>Add your photos.</strong> Choose them from your device or use your camera.</li><li><strong>Let Page to Lesson read.</strong> We check whether the photos are clear and ask if we’re unsure.</li><li><strong>Tell us if we got it right.</strong> You can confirm or change what you want to learn.</li></ol>
+    <p id="guide-reader"></p><button class="btn primary" id="done-guide" type="button">Got it</button>
+  </dialog>
+</body>
+</html>

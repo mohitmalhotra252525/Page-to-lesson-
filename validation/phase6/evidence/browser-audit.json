@@ -1,0 +1,61 @@
+{
+  "chromium": "153.0.8010.12",
+  "navigation": [
+    {
+      "domContentLoadedMs": 241,
+      "resources": 23,
+      "choosePhotosReadyWallMs": 312
+    },
+    {
+      "domContentLoadedMs": 120,
+      "resources": 23,
+      "choosePhotosReadyWallMs": 154
+    },
+    {
+      "domContentLoadedMs": 116,
+      "resources": 23,
+      "choosePhotosReadyWallMs": 148
+    },
+    {
+      "domContentLoadedMs": 129,
+      "resources": 23,
+      "choosePhotosReadyWallMs": 163
+    },
+    {
+      "domContentLoadedMs": 119,
+      "resources": 23,
+      "choosePhotosReadyWallMs": 152
+    }
+  ],
+  "ocrRetryMs": 1583,
+  "interceptedPlannerUiMs": 449,
+  "plannerCalls": 2,
+  "vision": "not configured",
+  "planner": "mock; first call failed intentionally and second returned test-only plan",
+  "report": {
+    "version": "1.0.0",
+    "activities": [
+      {
+        "phase": "introduce",
+        "evidence": "participation",
+        "hintsUsed": 0,
+        "highestHintLevel": 0
+      },
+      {
+        "phase": "practice",
+        "evidence": "supported",
+        "hintsUsed": 4,
+        "highestHintLevel": 4
+      },
+      {
+        "phase": "assess",
+        "evidence": "independent",
+        "hintsUsed": 0,
+        "highestHintLevel": 0
+      }
+    ],
+    "conceptStatus": "needs_practice",
+    "childParentExportEqual": true
+  },
+  "notes": "localhost Chromium, automated actions, fictional profile; no real-child data, no AI provider latency, no Android runtime."
+}

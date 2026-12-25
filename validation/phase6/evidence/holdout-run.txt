@@ -1,0 +1,37 @@
+01-textbook 200 1210 clarify_topic  Single Slit Diffraction  OpenStax | College Physics | 27.5 | short excerpt  Light passing throu {
+  'single slit forms': true,
+  'diffraction gratings': true,
+  'central maximum': true,
+  'evenly spaced lines': true
+} 200
+02-handwritten 200 1616 clarify_section low_resolution  {} 200
+03-calculation 200 847 clarify_topic  Fuel cost break-even  Two transport services charge different booking fees. Service A: C = 45 + {
+  '45 + 8d': true,
+  '15 + 11d': true,
+  '30 = 3d': true,
+  '125 rupees': true
+} 200
+04-labelled-science 200 854 clarify_topic   { bright: false, dark: false } 200
+05-geography-map 200 1534 clarify_section low_resolution  { pacific: false, plate: false } 200
+06-weather-table 200 725 clarify_topic  Weather station readings Time Temperature Pressure 08:00 1016 hPa 12:00 1012 hPa 16:00 1008 hPa {
+  temperature: true,
+  '1016 hpa': true,
+  '1012 hpa': true,
+  '1008 hpa': true
+} 200
+07-science-graph 200 696 clarify_topic  Intensity across a single slit OpenStax | College Physics | Figure 27.23 Intensity 34 | _A 0 A  { 'intensity across a single slit': true } 200
+08-unlabelled-balance 200 450 clarify_topic   {} 200
+09-two-topics 200 820 clarify_topic  Two classroom exhibits Magnetism and syllables are separate activities A compass needle aligns  {
+  'magnetic field': true,
+  'vowels form syllables': true,
+  compass: true
+} 200
+10-hindi 200 800 clarify_topic   { 'ज्वार और भाटा': false, 'समुद्र': false, 'चंद्रमा': false } 200
+11-cropped-calculation 200 648 clarify_section low_resolution transport services charge different ice A: C =45 + 8d  ice B: C=15 + 11d  ate both costs: 45 +  { '30 = 3d': false } 200
+12-rotated-no-exif 200 2192 clarify_topic   { 'single slit forms': false, 'central maximum': false } 200
+13-rotated-exif 200 1133 clarify_topic  Single Slit Diffraction  OpenStax | College Physics | 27.5 | short excerpt  Light passing throu { 'single slit forms': true, 'central maximum': true } 200
+14-blurred 200 1324 clarify_section blur  {} 200
+15-dark 200 45 replace dark  {} 400
+16-low-resolution 200 9 replace low_resolution  {} 400
+17-batch 200 783 clarify_section /dark Weather station readings Time Temperature Pressure 08:00 1016 hPa 12:00 1012 hPa 16:00 1008 hPa { temperature: true, '1016 hpa': true } 200
+{ n: 17, min: 9, median: 820, p95: 2192, max: 2192 } RSS MiB 228

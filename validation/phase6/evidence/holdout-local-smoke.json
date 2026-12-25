@@ -1,0 +1,185 @@
+{
+  "runtime": "v20.20.2",
+  "mode": "actual local English OCR; live vision and planner disabled",
+  "coldFirstCaseMs": 1667,
+  "peakSampledServerProcessRssMiB": 145,
+  "ms": {
+    "n": 3,
+    "min": 917,
+    "median": 1010,
+    "p95": 1667,
+    "max": 1667
+  },
+  "cases": [
+    {
+      "id": "01-textbook",
+      "description": "OpenStax physics textbook excerpt",
+      "files": [
+        "01-textbook"
+      ],
+      "http": 200,
+      "ms": 1667,
+      "source": "ocr-only",
+      "topic": null,
+      "subject": null,
+      "language": null,
+      "assessment": "ambiguous",
+      "next": {
+        "kind": "clarify_topic",
+        "question": "What would you like to understand about this page?"
+      },
+      "quality": [
+        {
+          "page": 1,
+          "width": 1120,
+          "height": 800,
+          "exifNormalized": false,
+          "issues": []
+        }
+      ],
+      "recognizedText": "Single Slit Diffraction\n\nOpenStax | College Physics | 27.5 | short excerpt\n\nLight passing through a single slit forms a diffraction\npattern somewhat different from those formed by double\nslits or diffraction gratings.\n\nThe central maximum is larger than those on either side,\nand the intensity decreases rapidly on either side.\n\nA diffraction grating produces evenly spaced lines\n\nthat dim slowly on either side of center.",
+      "ocrConfidence": [
+        {
+          "page": 1,
+          "confidence": 94
+        }
+      ],
+      "diagramCount": 0,
+      "tableCount": 0,
+      "mathCount": 0,
+      "candidateCount": 0,
+      "anchorResults": {
+        "single slit forms": true,
+        "diffraction gratings": true,
+        "central maximum": true,
+        "evenly spaced lines": true
+      },
+      "correction": {
+        "status": 200,
+        "focus": "Single slit diffraction",
+        "provenance": "child",
+        "verifiedClarifications": 0
+      },
+      "planning": {
+        "http": 200,
+        "status": "unavailable",
+        "message": "The teaching planner isn’t connected yet. You can still save your page summary."
+      }
+    },
+    {
+      "id": "03-calculation",
+      "description": "Printed transport-fare equations",
+      "files": [
+        "03-calculation"
+      ],
+      "http": 200,
+      "ms": 1010,
+      "source": "ocr-only",
+      "topic": null,
+      "subject": null,
+      "language": null,
+      "assessment": "ambiguous",
+      "next": {
+        "kind": "clarify_topic",
+        "question": "What would you like to understand about this page?"
+      },
+      "quality": [
+        {
+          "page": 1,
+          "width": 1120,
+          "height": 800,
+          "exifNormalized": false,
+          "issues": []
+        }
+      ],
+      "recognizedText": "Fuel cost break-even\n\nTwo transport services charge different booking fees.\nService A: C = 45 + 8d\n\nService B: C =15 + 11d\n\nEquate both costs: 45 + 8d = 15 + 11d\n\nThen 30 = 3d, sod = 10 km.\n\nAt 10 km, both services cost 125 rupees.",
+      "ocrConfidence": [
+        {
+          "page": 1,
+          "confidence": 92
+        }
+      ],
+      "diagramCount": 0,
+      "tableCount": 0,
+      "mathCount": 0,
+      "candidateCount": 0,
+      "anchorResults": {
+        "45 + 8d": true,
+        "15 + 11d": true,
+        "30 = 3d": true,
+        "125 rupees": true
+      },
+      "correction": {
+        "status": 200,
+        "focus": "Comparing linear transport costs",
+        "provenance": "child",
+        "verifiedClarifications": 0
+      },
+      "planning": {
+        "http": 200,
+        "status": "unavailable",
+        "message": "The teaching planner isn’t connected yet. You can still save your page summary."
+      }
+    },
+    {
+      "id": "10-hindi",
+      "description": "Hindi geography passage about tides",
+      "files": [
+        "10-hindi"
+      ],
+      "http": 200,
+      "ms": 917,
+      "source": "ocr-only",
+      "topic": null,
+      "subject": null,
+      "language": null,
+      "assessment": "ambiguous",
+      "next": {
+        "kind": "clarify_topic",
+        "question": "What would you like to understand about this page?"
+      },
+      "quality": [
+        {
+          "page": 1,
+          "width": 1120,
+          "height": 800,
+          "exifNormalized": false,
+          "issues": []
+        }
+      ],
+      "recognizedText": "",
+      "ocrConfidence": [
+        {
+          "page": 1,
+          "confidence": 36
+        }
+      ],
+      "diagramCount": 0,
+      "tableCount": 0,
+      "mathCount": 0,
+      "candidateCount": 0,
+      "anchorResults": {
+        "ज्वार और भाटा": false,
+        "समुद्र": false,
+        "चंद्रमा": false
+      },
+      "correction": {
+        "status": 200,
+        "focus": "ज्वार और भाटा",
+        "provenance": "child",
+        "verifiedClarifications": 0
+      },
+      "planning": {
+        "http": 200,
+        "status": "clarification_required",
+        "reason": "missing_source",
+        "notice": {
+          "reason": "missing_source",
+          "action": "retake",
+          "question": "Can you add a photo showing the question, diagram, or explanation?",
+          "evidenceIds": []
+        }
+      }
+    }
+  ]
+}

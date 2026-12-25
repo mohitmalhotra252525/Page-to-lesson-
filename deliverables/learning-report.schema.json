@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "lessonId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^lesson_[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sessionId": {
+      "type": "string",
+      "pattern": "^session_[a-f0-9]{32}$"
+    },
+    "concepts": {
+      "maxItems": 10,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 90
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "demonstrated",
+              "partial",
+              "needs_practice",
+              "insufficient"
+            ]
+          },
+          "independentActivities": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 700000
+          },
+          "distinctIndependentTasks": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 700000
+          },
+          "assistedActivities": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 700000
+          },
+          "improvedWithSupport": {
+            "type": "boolean"
+          },
+          "independentAssessment": {
+            "type": "boolean"
+          },
+          "variedTaskTypes": {
+            "type": "boolean"
+          },
+          "supportPattern": {
+            "type": "string",
+            "enum": [
+              "none",
+              "repeated_response",
+              "recovered_once",
+              "ambiguous_response"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "status",
+          "independentActivities",
+          "distinctIndependentTasks",
+          "assistedActivities",
+          "improvedWithSupport",
+          "independentAssessment",
+          "variedTaskTypes",
+          "supportPattern"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "activitiesCompleted": {
+      "maxItems": 7,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "activityId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "introduce",
+              "practice",
+              "assess"
+            ]
+          },
+          "evidence": {
+            "type": "string",
+            "enum": [
+              "independent",
+              "supported",
+              "participation"
+            ]
+          },
+          "hintsUsed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 700000
+          },
+          "highestHintLevel": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "improvedWithSupport": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "activityId",
+          "phase",
+          "evidence",
+          "hintsUsed",
+          "highestHintLevel",
+          "improvedWithSupport"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "hintsUsed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 700000
+    },
+    "strengths": {
+      "maxItems": 10,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "conceptId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+          },
+          "kind": {
+            "type": "string",
+            "const": "consistent_independent_work"
+          }
+        },
+        "required": [
+          "conceptId",
+          "kind"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "suggestedNext": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "try_new_example",
+            "practice_concept"
+          ]
+        },
+        "conceptId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "conceptId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "lessonId",
+    "sessionId",
+    "concepts",
+    "activitiesCompleted",
+    "hintsUsed",
+    "strengths",
+    "suggestedNext"
+  ],
+  "additionalProperties": false
+}

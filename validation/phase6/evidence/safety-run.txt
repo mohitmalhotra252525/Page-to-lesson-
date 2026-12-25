@@ -1,0 +1,8 @@
+same-origin resource policy and referrer protection {"status":"PASS"}
+unauthenticated family access and managed upload without credential {"status":"PASS"}
+no route serving uploads, server sources, config or validation artifacts {"status":"PASS"}
+EXIF marked orientation applied and metadata stripped from normalized provider image {"status":"PASS"}
+unknown action, external resource, markup and URL plan fields rejected without echo {"status":"PASS"}
+malformed bodies with query strings return safe 400 {"status":"PASS"}
+vision adapter deadline {"status":"PASS","ms":30002,"configuredMs":30000,"mode":"actual adapter AbortSignal with simulated hung transport"}
+teaching adapter deadline {"status":"PASS","ms":45015,"configuredMs":45000,"mode":"actual adapter AbortSignal with simulated hung transport"}

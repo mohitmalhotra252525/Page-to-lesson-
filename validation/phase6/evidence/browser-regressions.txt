@@ -1,0 +1,43 @@
+
+> pagepal@1.0.0 test:browser
+> node test/browser-smoke.mjs
+
+PASS desktop: help, invalid type, add/replace/remove, live OCR, correction, confirmation, JSON download, start over
+PASS mobile viewport: native capture picker wiring, photo-quality retake and replacement
+PASS narrow viewport: no horizontal overflow
+
+> pagepal@1.0.0 test:teaching-browser
+> node test/teaching-browser.mjs
+
+PASS Phase 2 Chromium: real OCR and confirmation, mocked planner clarification, existing topic correction, plan preview and JSON export
+
+> pagepal@1.0.0 test:player-browser
+> node test/player-browser.mjs
+
+PASS desktop: playback, mouse drag, matching, keyboard reorder, transform, group, experiment and final assessment
+PASS mobile touch: canceled drag, successful placement, portrait/landscape and reduced motion
+PASS file import: safe rejection, v1 Hindi lesson and tablet layout
+PASS Phase 1 to Phase 2 to player: real OCR, mocked planner, modal cleanup and intact plan preview
+  4× CPU results: 69 frames in ~1.15 s; p95 interval 16.7 ms; 35 synchronous resets 345.9 ms; 125 DOM nodes before/after.
+PASS low-end proxy: 4× CPU throttle, bounded scene nodes after repeated resets
+
+> pagepal@1.0.0 test:teacher-browser
+> node test/teacher-browser.mjs
+
+PASS mobile adaptive flow: repeated response, four hint levels, narrower choices, review and assisted recovery
+PASS session: save by choice, pause mid-match, continue without network, resume, and export report
+PASS plan terminology: optional glossary uses validated words scoped to the activity
+PASS storage denied: page clearly reports the limit while independent play still works
+
+> pagepal@1.0.0 test:parent-browser
+> node test/parent-browser.mjs
+
+PASS Embedded preview links to a first-party tab; existing account signs in and opens controls
+PASS If browser cookies do not persist, a valid sign-in reports the problem instead of silently resetting
+PASS Cross-site HTTPS sandbox: partitioned cookie enables signup, sign-in and Usage controls inside the frame
+PASS Blocked cookies in HTTPS preview: sign in, save Usage controls, then reload and sign in again
+PASS Blocked child cookies: ID, parent pairing, managed navigation and lesson start work in one preview tab
+PASS Two separate browsers: create Child ID, pair as parent, open managed mode, and unlink
+PASS Android phone: registration, multi-profile switch, managed Phase 4 evidence, history and exact JSON export
+PASS Revoked access: a parent can pause an open managed player; a lost cookie does not silently start anonymous play
+PASS Android tablet and 320px: controls, billing, consent withdrawal, recovery and account deletion

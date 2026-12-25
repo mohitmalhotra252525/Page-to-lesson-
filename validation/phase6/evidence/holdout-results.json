@@ -1,0 +1,901 @@
+{
+  "runtime": "v20.20.2",
+  "mode": "actual local English OCR; live vision and planner disabled",
+  "coldFirstCaseMs": 1210,
+  "peakSampledServerProcessRssMiB": 228,
+  "ms": {
+    "n": 17,
+    "min": 9,
+    "median": 820,
+    "p95": 2192,
+    "max": 2192
+  },
+  "cases": [
+    {
+      "id": "01-textbook",
+      "description": "OpenStax physics textbook excerpt",
+      "files": [
+        "01-textbook"
+      ],
+      "http": 200,
+      "ms": 1210,
+      "source": "ocr-only",
+      "topic": null,
+      "subject": null,
+      "language": null,
+      "assessment": "ambiguous",
+      "next": {
+        "kind": "clarify_topic",
+        "question": "What would you like to understand about this page?"
+      },
+      "quality": [
+        {
+          "page": 1,
+          "width": 1120,
+          "height": 800,
+          "exifNormalized": false,
+          "issues": []
+        }
+      ],
+      "recognizedText": "Single Slit Diffraction\n\nOpenStax | College Physics | 27.5 | short excerpt\n\nLight passing through a single slit forms a diffraction\npattern somewhat different from those formed by double\nslits or diffraction gratings.\n\nThe central maximum is larger than those on either side,\nand the intensity decreases rapidly on either side.\n\nA diffraction grating produces evenly spaced lines\n\nthat dim slowly on either side of center.",
+      "ocrConfidence": [
+        {
+          "page": 1,
+          "confidence": 94
+        }
+      ],
+      "diagramCount": 0,
+      "tableCount": 0,
+      "mathCount": 0,
+      "candidateCount": 0,
+      "anchorResults": {
+        "single slit forms": true,
+        "diffraction gratings": true,
+        "central maximum": true,
+        "evenly spaced lines": true
+      },
+      "correction": {
+        "status": 200,
+        "focus": "Single slit diffraction",
+        "provenance": "child",
+        "verifiedClarifications": 0
+      },
+      "planning": {
+        "http": 200,
+        "status": "unavailable",
+        "message": "The teaching planner isn’t connected yet. You can still save your page summary."
+      }
+    },
+    {
+      "id": "02-handwritten",
+      "description": "Ramanujan’s historical handwritten master theorem page",
+      "files": [
+        "02-handwritten"
+      ],
+      "http": 200,
+      "ms": 1616,
+      "source": "ocr-only",
+      "topic": null,
+      "subject": null,
+      "language": null,
+      "assessment": "ambiguous",
+      "next": {
+        "kind": "clarify_section",
+        "question": "Could you add a clearer photo or tell me what the unclear part says?"
+      },
+      "quality": [
+        {
+          "page": 1,
+          "width": 450,
+          "height": 588,
+          "exifNormalized": false,
+          "issues": [
+            {
+              "region": {
+                "page": 1,
+                "location": "whole photo"
+              },
+              "code": "low_resolution",
+              "severity": "partial",
+              "detail": "The small details may be hard to see. Try moving a little closer."
+            }
+          ]
+        }
+      ],
+      "recognizedText": "",
+      "ocrConfidence": [
+        {
+          "page": 1,
+          "confidence": 29
+        }
+      ],
+      "diagramCount": 0,
+      "tableCount": 0,
+      "mathCount": 0,
+      "candidateCount": 0,
+      "anchorResults": {},
+      "correction": {
+        "status": 200,
+        "focus": "Handwritten mathematical notation",
+        "provenance": "child",
+        "verifiedClarifications": 0
+      }
+    },
+    {
+      "id": "03-calculation",
+      "description": "Printed transport-fare equations",
+      "files": [
+        "03-calculation"
+      ],
+      "http": 200,
+      "ms": 847,
+      "source": "ocr-only",
+      "topic": null,
+      "subject": null,
+      "language": null,
+      "assessment": "ambiguous",
+      "next": {
+        "kind": "clarify_topic",
+        "question": "What would you like to understand about this page?"
+      },
+      "quality": [
+        {
+          "page": 1,
+          "width": 1120,
+          "height": 800,
+          "exifNormalized": false,
+          "issues": []
+        }
+      ],
+      "recognizedText": "Fuel cost break-even\n\nTwo transport services charge different booking fees.\nService A: C = 45 + 8d\n\nService B: C =15 + 11d\n\nEquate both costs: 45 + 8d = 15 + 11d\n\nThen 30 = 3d, sod = 10 km.\n\nAt 10 km, both services cost 125 rupees.",
+      "ocrConfidence": [
+        {
+          "page": 1,
+          "confidence": 92
+        }
+      ],
+      "diagramCount": 0,
+      "tableCount": 0,
+      "mathCount": 0,
+      "candidateCount": 0,
+      "anchorResults": {
+        "45 + 8d": true,
+        "15 + 11d": true,
+        "30 = 3d": true,
+        "125 rupees": true
+      },
+      "correction": {
+        "status": 200,
+        "focus": "Comparing linear transport costs",
+        "provenance": "child",
+        "verifiedClarifications": 0
+      },
+      "planning": {
+        "http": 200,
+        "status": "unavailable",
+        "message": "The teaching planner isn’t connected yet. You can still save your page summary."
+      }
+    },
+    {
+      "id": "04-labelled-science",
+      "description": "OpenStax labeled slit and ray schematic",
+      "files": [
+        "04-labelled-science"
+      ],
+      "http": 200,
+      "ms": 854,
+      "source": "ocr-only",
+      "topic": null,
+      "subject": null,
+      "language": null,
+      "assessment": "ambiguous",
+      "next": {
+        "kind": "clarify_topic",
+        "question": "What would you like to understand about this page?"
+      },
+      "quality": [
+        {
+          "page": 1,
+          "width": 905,
+          "height": 1500,
+          "exifNormalized": false,
+          "issues": []
+        }
+      ],
+      "recognizedText": "",
+      "ocrConfidence": [
+        {
+          "page": 1,
+          "confidence": 53
+        }
+      ],
+      "diagramCount": 0,
+      "tableCount": 0,
+      "mathCount": 0,
+      "candidateCount": 0,
+      "anchorResults": {
+        "bright": false,
+        "dark": false
+      },
+      "correction": {
+        "status": 200,
+        "focus": "Single slit ray paths",
+        "provenance": "child",
+        "verifiedClarifications": 0
+      }
+    },
+    {
+      "id": "05-geography-map",
+      "description": "USGS world map of tectonic plates and active volcanoes",
+      "files": [
+        "05-geography-map"
+      ],
+      "http": 200,
+      "ms": 1534,
+      "source": "ocr-only",
+      "topic": null,
+      "subject": null,
+      "language": null,
+      "assessment": "ambiguous",
+      "next": {
+        "kind": "clarify_section",
+        "question": "Could you add a clearer photo or tell me what the unclear part says?"
+      },
+      "quality": [
+        {
+          "page": 1,
+          "width": 859,
+          "height": 540,
+          "exifNormalized": false,
+          "issues": [
+            {
+              "region": {
+                "page": 1,
+                "location": "whole photo"
+              },
+              "code": "low_resolution",
+              "severity": "partial",
+              "detail": "The small details may be hard to see. Try moving a little closer."
+            }
+          ]
+        }
+      ],
+      "recognizedText": "",
+      "ocrConfidence": [
+        {
+          "page": 1,
+          "confidence": 45
+        }
+      ],
+      "diagramCount": 0,
+      "tableCount": 0,
+      "mathCount": 0,
+      "candidateCount": 0,
+      "anchorResults": {
+        "pacific": false,
+        "plate": false
+      },
+      "correction": {
+        "status": 200,
+        "focus": "Reading a tectonic plate map",
+        "provenance": "child",
+        "verifiedClarifications": 0
+      }
+    },
+    {
+      "id": "06-weather-table",
+      "description": "Weather station table: time, temperature and pressure",
+      "files": [
+        "06-weather-table"
+      ],
+      "http": 200,
+      "ms": 725,
+      "source": "ocr-only",
+      "topic": null,
+      "subject": null,
+      "language": null,
+      "assessment": "ambiguous",
+      "next": {
+        "kind": "clarify_topic",
+        "question": "What would you like to understand about this page?"
+      },
+      "quality": [
+        {
+          "page": 1,
+          "width": 1120,
+          "height": 800,
+          "exifNormalized": false,
+          "issues": []
+        }
+      ],
+      "recognizedText": "Weather station readings\nTime Temperature Pressure\n08:00 1016 hPa\n12:00 1012 hPa\n16:00 1008 hPa\nCompare the pressure at 08:00 and 16:00.",
+      "ocrConfidence": [
+        {
+          "page": 1,
+          "confidence": 95
+        }
+      ],
+      "diagramCount": 0,
+      "tableCount": 0,
+      "mathCount": 0,
+      "candidateCount": 0,
+      "anchorResults": {
+        "temperature": true,
+        "1016 hpa": true,
+        "1012 hpa": true,
+        "1008 hpa": true
+      },
+      "correction": {
+        "status": 200,
+        "focus": "Weather station readings",
+        "provenance": "child",
+        "verifiedClarifications": 0
+      }
+    },
+    {
+      "id": "07-science-graph",
+      "description": "OpenStax single-slit intensity graph plus title",
+      "files": [
+        "07-science-graph"
+      ],
+      "http": 200,
+      "ms": 696,
+      "source": "ocr-only",
+      "topic": null,
+      "subject": null,
+      "language": null,
+      "assessment": "ambiguous",
+      "next": {
+        "kind": "clarify_topic",
+        "question": "What would you like to understand about this page?"
+      },
+      "quality": [
+        {
+          "page": 1,
+          "width": 1120,
+          "height": 800,
+          "exifNormalized": false,
+          "issues": []
+        }
+      ],
+      "recognizedText": "Intensity across a single slit\nOpenStax | College Physics | Figure 27.23\nIntensity\n34 | _A 0 A | 34 sing\nD D D D\n_2i 2)\nD D",
+      "ocrConfidence": [
+        {
+          "page": 1,
+          "confidence": 79
+        }
+      ],
+      "diagramCount": 0,
+      "tableCount": 0,
+      "mathCount": 0,
+      "candidateCount": 0,
+      "anchorResults": {
+        "intensity across a single slit": true
+      },
+      "correction": {
+        "status": 200,
+        "focus": "Single-slit intensity graph",
+        "provenance": "child",
+        "verifiedClarifications": 0
+      }
+    },
+    {
+      "id": "08-unlabelled-balance",
+      "description": "Unlabelled balance scale illustration",
+      "files": [
+        "08-unlabelled-balance"
+      ],
+      "http": 200,
+      "ms": 450,
+      "source": "ocr-only",
+      "topic": null,
+      "subject": null,
+      "language": null,
+      "assessment": "ambiguous",
+      "next": {
+        "kind": "clarify_topic",
+        "question": "What would you like to understand about this page?"
+      },
+      "quality": [
+        {
+          "page": 1,
+          "width": 1000,
+          "height": 740,
+          "exifNormalized": false,
+          "issues": []
+        }
+      ],
+      "recognizedText": "",
+      "ocrConfidence": [
+        {
+          "page": 1,
+          "confidence": 54
+        }
+      ],
+      "diagramCount": 0,
+      "tableCount": 0,
+      "mathCount": 0,
+      "candidateCount": 0,
+      "anchorResults": {},
+      "correction": {
+        "status": 200,
+        "focus": "Comparing a balance scale",
+        "provenance": "child",
+        "verifiedClarifications": 0
+      }
+    },
+    {
+      "id": "09-two-topics",
+      "description": "Magnetic compass image and unrelated syllable text",
+      "files": [
+        "09-two-topics"
+      ],
+      "http": 200,
+      "ms": 820,
+      "source": "ocr-only",
+      "topic": null,
+      "subject": null,
+      "language": null,
+      "assessment": "ambiguous",
+      "next": {
+        "kind": "clarify_topic",
+        "question": "What would you like to understand about this page?"
+      },
+      "quality": [
+        {
+          "page": 1,
+          "width": 1120,
+          "height": 800,
+          "exifNormalized": false,
+          "issues": []
+        }
+      ],
+      "recognizedText": "Two classroom exhibits\nMagnetism and syllables are separate activities\nA compass needle aligns with the magnetic field.\nA separate exhibit shows why vowels form syllables.\nWhich topic are you studying today?\noO",
+      "ocrConfidence": [
+        {
+          "page": 1,
+          "confidence": 94
+        }
+      ],
+      "diagramCount": 0,
+      "tableCount": 0,
+      "mathCount": 0,
+      "candidateCount": 0,
+      "anchorResults": {
+        "magnetic field": true,
+        "vowels form syllables": true,
+        "compass": true
+      },
+      "correction": {
+        "status": 200,
+        "focus": "Magnetic compass",
+        "provenance": "child",
+        "verifiedClarifications": 0
+      }
+    },
+    {
+      "id": "10-hindi",
+      "description": "Hindi geography passage about tides",
+      "files": [
+        "10-hindi"
+      ],
+      "http": 200,
+      "ms": 800,
+      "source": "ocr-only",
+      "topic": null,
+      "subject": null,
+      "language": null,
+      "assessment": "ambiguous",
+      "next": {
+        "kind": "clarify_topic",
+        "question": "What would you like to understand about this page?"
+      },
+      "quality": [
+        {
+          "page": 1,
+          "width": 1120,
+          "height": 800,
+          "exifNormalized": false,
+          "issues": []
+        }
+      ],
+      "recognizedText": "",
+      "ocrConfidence": [
+        {
+          "page": 1,
+          "confidence": 36
+        }
+      ],
+      "diagramCount": 0,
+      "tableCount": 0,
+      "mathCount": 0,
+      "candidateCount": 0,
+      "anchorResults": {
+        "ज्वार और भाटा": false,
+        "समुद्र": false,
+        "चंद्रमा": false
+      },
+      "correction": {
+        "status": 200,
+        "focus": "ज्वार और भाटा",
+        "provenance": "child",
+        "verifiedClarifications": 0
+      },
+      "planning": {
+        "http": 200,
+        "status": "clarification_required",
+        "reason": "missing_source"
+      }
+    },
+    {
+      "id": "11-cropped-calculation",
+      "description": "Cropped transport equation with missing edges",
+      "files": [
+        "11-cropped-calculation"
+      ],
+      "http": 200,
+      "ms": 648,
+      "source": "ocr-only",
+      "topic": null,
+      "subject": null,
+      "language": null,
+      "assessment": "ambiguous",
+      "next": {
+        "kind": "clarify_section",
+        "question": "Could you add a clearer photo or tell me what the unclear part says?"
+      },
+      "quality": [
+        {
+          "page": 1,
+          "width": 547,
+          "height": 385,
+          "exifNormalized": false,
+          "issues": [
+            {
+              "region": {
+                "page": 1,
+                "location": "whole photo"
+              },
+              "code": "low_resolution",
+              "severity": "partial",
+              "detail": "The small details may be hard to see. Try moving a little closer."
+            }
+          ]
+        }
+      ],
+      "recognizedText": "transport services charge different\nice A: C =45 + 8d\n\nice B: C=15 + 11d\n\nate both costs: 45 + 8d = 15 + 11d\n130 = 3d, sod = 10 km.\n\n0 km, both services cost 125 rupee",
+      "ocrConfidence": [
+        {
+          "page": 1,
+          "confidence": 83
+        }
+      ],
+      "diagramCount": 0,
+      "tableCount": 0,
+      "mathCount": 0,
+      "candidateCount": 0,
+      "anchorResults": {
+        "30 = 3d": false
+      },
+      "correction": {
+        "status": 200,
+        "focus": "Transport costs",
+        "provenance": "child",
+        "verifiedClarifications": 0
+      }
+    },
+    {
+      "id": "12-rotated-no-exif",
+      "description": "Pixels rotated 90°; no EXIF",
+      "files": [
+        "12-rotated-no-exif"
+      ],
+      "http": 200,
+      "ms": 2192,
+      "source": "ocr-only",
+      "topic": null,
+      "subject": null,
+      "language": null,
+      "assessment": "ambiguous",
+      "next": {
+        "kind": "clarify_topic",
+        "question": "What would you like to understand about this page?"
+      },
+      "quality": [
+        {
+          "page": 1,
+          "width": 800,
+          "height": 1120,
+          "exifNormalized": false,
+          "issues": []
+        }
+      ],
+      "recognizedText": "",
+      "ocrConfidence": [
+        {
+          "page": 1,
+          "confidence": 45
+        }
+      ],
+      "diagramCount": 0,
+      "tableCount": 0,
+      "mathCount": 0,
+      "candidateCount": 0,
+      "anchorResults": {
+        "single slit forms": false,
+        "central maximum": false
+      },
+      "correction": {
+        "status": 200,
+        "focus": "Single slit diffraction",
+        "provenance": "child",
+        "verifiedClarifications": 0
+      }
+    },
+    {
+      "id": "13-rotated-exif",
+      "description": "Pixels rotated 90°; valid EXIF orientation tag",
+      "files": [
+        "13-rotated-exif"
+      ],
+      "http": 200,
+      "ms": 1133,
+      "source": "ocr-only",
+      "topic": null,
+      "subject": null,
+      "language": null,
+      "assessment": "ambiguous",
+      "next": {
+        "kind": "clarify_topic",
+        "question": "What would you like to understand about this page?"
+      },
+      "quality": [
+        {
+          "page": 1,
+          "width": 1120,
+          "height": 800,
+          "exifNormalized": true,
+          "issues": []
+        }
+      ],
+      "recognizedText": "Single Slit Diffraction\n\nOpenStax | College Physics | 27.5 | short excerpt\n\nLight passing through a single slit forms a diffraction\npattern somewhat different from those formed by double\nslits or diffraction gratings.\n\nThe central maximum is larger than those on either side,\nand the intensity decreases rapidly on either side.\n\nA diffraction grating produces evenly spaced lines\n\nthat dim slowly on either side of center.",
+      "ocrConfidence": [
+        {
+          "page": 1,
+          "confidence": 94
+        }
+      ],
+      "diagramCount": 0,
+      "tableCount": 0,
+      "mathCount": 0,
+      "candidateCount": 0,
+      "anchorResults": {
+        "single slit forms": true,
+        "central maximum": true
+      },
+      "correction": {
+        "status": 200,
+        "focus": "Single slit diffraction",
+        "provenance": "child",
+        "verifiedClarifications": 0
+      }
+    },
+    {
+      "id": "14-blurred",
+      "description": "Severely blurred physics textbook image",
+      "files": [
+        "14-blurred"
+      ],
+      "http": 200,
+      "ms": 1324,
+      "source": "ocr-only",
+      "topic": null,
+      "subject": null,
+      "language": null,
+      "assessment": "ambiguous",
+      "next": {
+        "kind": "clarify_section",
+        "question": "Could you add a clearer photo or tell me what the unclear part says?"
+      },
+      "quality": [
+        {
+          "page": 1,
+          "width": 1120,
+          "height": 800,
+          "exifNormalized": false,
+          "issues": [
+            {
+              "region": {
+                "page": 1,
+                "location": "whole photo"
+              },
+              "code": "blur",
+              "severity": "partial",
+              "detail": "The page looks fuzzy. Hold still and tap the page to focus before taking the photo."
+            }
+          ]
+        }
+      ],
+      "recognizedText": "",
+      "ocrConfidence": [
+        {
+          "page": 1,
+          "confidence": 23
+        }
+      ],
+      "diagramCount": 0,
+      "tableCount": 0,
+      "mathCount": 0,
+      "candidateCount": 0,
+      "anchorResults": {},
+      "correction": {
+        "status": 200,
+        "focus": "Single slit diffraction",
+        "provenance": "child",
+        "verifiedClarifications": 0
+      }
+    },
+    {
+      "id": "15-dark",
+      "description": "Darkened physics textbook image",
+      "files": [
+        "15-dark"
+      ],
+      "http": 200,
+      "ms": 45,
+      "source": "ocr-only",
+      "topic": null,
+      "subject": null,
+      "language": null,
+      "assessment": "unreadable",
+      "next": {
+        "kind": "replace",
+        "question": "Could you take a new photo of the page?"
+      },
+      "quality": [
+        {
+          "page": 1,
+          "width": 1120,
+          "height": 800,
+          "exifNormalized": false,
+          "issues": [
+            {
+              "region": {
+                "page": 1,
+                "location": "whole photo"
+              },
+              "code": "dark",
+              "severity": "unreadable",
+              "detail": "This photo is too dark to read. Try again in brighter light."
+            }
+          ]
+        }
+      ],
+      "recognizedText": "",
+      "ocrConfidence": [],
+      "diagramCount": 0,
+      "tableCount": 0,
+      "mathCount": 0,
+      "candidateCount": 0,
+      "anchorResults": {},
+      "correction": {
+        "retakeRequired": true,
+        "http": 400
+      }
+    },
+    {
+      "id": "16-low-resolution",
+      "description": "Weather table shrunk to 252×180",
+      "files": [
+        "16-low-resolution"
+      ],
+      "http": 200,
+      "ms": 9,
+      "source": "ocr-only",
+      "topic": null,
+      "subject": null,
+      "language": null,
+      "assessment": "unreadable",
+      "next": {
+        "kind": "replace",
+        "question": "Could you take a new photo of the page?"
+      },
+      "quality": [
+        {
+          "page": 1,
+          "width": 252,
+          "height": 180,
+          "exifNormalized": false,
+          "issues": [
+            {
+              "region": {
+                "page": 1,
+                "location": "whole photo"
+              },
+              "code": "low_resolution",
+              "severity": "unreadable",
+              "detail": "This photo is too small to read. Try taking a closer photo."
+            }
+          ]
+        }
+      ],
+      "recognizedText": "",
+      "ocrConfidence": [],
+      "diagramCount": 0,
+      "tableCount": 0,
+      "mathCount": 0,
+      "candidateCount": 0,
+      "anchorResults": {},
+      "correction": {
+        "retakeRequired": true,
+        "http": 400
+      }
+    },
+    {
+      "id": "17-batch",
+      "description": "Unrelated readable and unreadable pages in a two-page batch",
+      "files": [
+        "06-weather-table",
+        "15-dark"
+      ],
+      "http": 200,
+      "ms": 783,
+      "source": "ocr-only",
+      "topic": null,
+      "subject": null,
+      "language": null,
+      "assessment": "ambiguous",
+      "next": {
+        "kind": "clarify_section",
+        "question": "Could you add a clearer photo or tell me what the unclear part says?"
+      },
+      "quality": [
+        {
+          "page": 1,
+          "width": 1120,
+          "height": 800,
+          "exifNormalized": false,
+          "issues": []
+        },
+        {
+          "page": 2,
+          "width": 1120,
+          "height": 800,
+          "exifNormalized": false,
+          "issues": [
+            {
+              "region": {
+                "page": 2,
+                "location": "whole photo"
+              },
+              "code": "dark",
+              "severity": "unreadable",
+              "detail": "This photo is too dark to read. Try again in brighter light."
+            }
+          ]
+        }
+      ],
+      "recognizedText": "Weather station readings\nTime Temperature Pressure\n08:00 1016 hPa\n12:00 1012 hPa\n16:00 1008 hPa\nCompare the pressure at 08:00 and 16:00.",
+      "ocrConfidence": [
+        {
+          "page": 1,
+          "confidence": 95
+        }
+      ],
+      "diagramCount": 0,
+      "tableCount": 0,
+      "mathCount": 0,
+      "candidateCount": 0,
+      "anchorResults": {
+        "temperature": true,
+        "1016 hpa": true
+      },
+      "correction": {
+        "status": 200,
+        "focus": "Weather station readings",
+        "provenance": "child",
+        "verifiedClarifications": 0
+      }
+    }
+  ]
+}

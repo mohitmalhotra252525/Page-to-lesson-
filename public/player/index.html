@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fcfaf7">
+<title>Lesson player · Page to Lesson</title>
+<link rel="icon" href="/art/pagepal.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/player/styles.css">
+<script src="/player/app.js?v=child-tab-1" type="module"></script>
+</head>
+<body>
+  <header class="site-header"><div class="container header-inner pp-site-head">
+    <a class="brand" href="/" aria-label="Page to Lesson home"><img src="/art/pagepal.svg" alt="" width="40" height="40"><span>Page to Lesson<span class="brand-dot">.</span></span></a>
+    <div class="pp-header-actions"><a class="pp-home-link" href="/">← Back to photos</a><button type="button" class="help-btn" id="open-plan">↥ Open lesson file</button><input id="plan-file" type="file" accept=".json,application/json" hidden></div>
+  </div></header>
+  <main id="player-page" class="container pp-page"><p id="managed-info" class="pp-managed-label" hidden></p><p class="pp-managed-label"><a href="/join">Child ID · Connect this device</a></p>
+    <section id="pp-welcome" class="pp-welcome" aria-labelledby="welcome-title">
+      <div class="pp-welcome-art" aria-hidden="true"><span>△</span><span>○</span><span>✦</span></div>
+      <div class="pp-eyebrow"><span class="pp-badge-dot"></span> INTERACTIVE 2D ENGINE</div>
+      <h1 id="welcome-title">Make a lesson move.</h1><p>Open a saved Page to Lesson plan or try a test scene to see how the controls work.</p>
+      <div class="pp-action-row pp-welcome-actions"><button class="pp-button primary" type="button" id="choose-plan">Open lesson file</button><button class="pp-button pp-secondary" type="button" id="demo-plan">Try an engine demo</button></div>
+    </section>
+    <p id="pp-alert" class="pp-alert" role="status" hidden></p>
+    <div id="pp-session"></div>
+  </main>
+  <footer class="container pp-page-footer"><span>Page to Lesson Studio</span><span>Look closely. Try things. See what changes.</span></footer>
+</body>
+</html>

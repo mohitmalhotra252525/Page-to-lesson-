@@ -1,0 +1,18 @@
+import sharp from 'sharp';
+const cases = {
+  printed: `<text x="76" y="160" font-size="66" font-weight="bold">Dendrochronology</text><text x="76" y="255" font-size="38">Tree rings help researchers date old wood.</text><text x="76" y="310" font-size="38">One light and one dark band can form in a year.</text><text x="76" y="365" font-size="38">Compare ring widths between different samples.</text><text x="76" y="495" font-size="38">How can a narrow ring record a dry year?</text>`,
+  handwriting: `<path stroke="#b2c6db" stroke-width="2" d="M35 175H1130M35 260H1130M35 345H1130M35 430H1130M35 515H1130M160 75V610"/><g fill="none" stroke="#264880" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="translate(152 12) rotate(-3)"><path d="M40 169q29-80 51-73 9 2-10 20-40 30-40 70 0 18 25 1L101 152q-24 45-2 31l30-36q-7 28 10 34l24-25m16-6q-21 29-7 36 19 5 37-36-8 39 6 35l18-14m15-2q43-31 25-30-17 0-25 24-4 28 38 11m30 9q38-47 54-42 16 14-15 49m29-33q48-31 43 7-6 31-52 47"/><path d="M44 300q47-36 55-5-5 26-61 41l63 2m48-35 20 35m4-43-35 45m74-38h43m-43 17h43m55-38-18 60m-22-22 52-2m25-14q47-35 58-20 4 13-28 23 24 1 23 14-3 21-53 22"/></g>`,
+  math: `<text x="78" y="165" font-size="62">Quadratic equations</text><text x="102" y="330" font-size="58">x² − 7x + 12 = 0</text><text x="102" y="470" font-size="38">Find both possible values of x.</text>`,
+  diagram: `<text x="100" y="150" font-size="62">Pulley systems</text><path d="M270 605V302Q270 195 400 195t130 107v290" stroke="#182e48" stroke-width="9" fill="none"/><circle cx="400" cy="330" r="120" fill="#84b3ca" stroke="#182e48" stroke-width="8"/><rect x="222" y="605" width="99" height="52" fill="#844e30"/><text x="625" y="320" font-size="35">Wheel</text><path d="M617 315H524" stroke="#142434" stroke-width="3"/><text x="344" y="648" font-size="33">Load</text>`,
+  mapChart: `<text x="50" y="119" font-size="48">Estuary salinity survey</text><path d="M250 180q-134 72-5 122t-7 120q-85 32-120 110L90 705h310q124-100 64-199t-133-151q98-58 14-175Z" fill="#6db9d3"/><text x="72" y="360" font-size="34">Site A</text><text x="330" y="573" font-size="34">Site B</text><path d="M565 290v295h260" fill="none" stroke="#223044" stroke-width="6"/><rect x="600" y="476" width="63" height="109" fill="#7959b0"/><rect x="725" y="383" width="63" height="202" fill="#8159b5"/><text x="610" y="629" font-size="34">A</text><text x="750" y="629" font-size="34">B</text>`,
+  multiple: `<text x="75" y="158" font-size="52">Balancing chemical equations</text><text x="75" y="245" font-size="45">H₂ + O₂ → H₂O</text><path d="M75 330H1050" stroke="#30506a" stroke-width="4"/><text x="75" y="437" font-size="52">Ancient trade routes</text><text x="75" y="515" font-size="36">Caravans carried silk westward.</text>`,
+  incomplete: `<text x="75" y="158" font-size="52">Tide charts</text><text x="75" y="245" font-size="39">Estimate the next high tide.</text><rect x="820" y="325" width="420" height="225" stroke="#303030" stroke-width="7" fill="none"/><text x="890" y="420" font-size="45">High tide 1</text>`,
+};
+export async function fixture(kind, options={}) {
+  let p=sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="${options.dark?'#28282a':'#fffdf8'}"/><g fill="${options.dark?'#0c0c0c':'#172132'}" font-family="DejaVu Sans">${cases[kind]}</g></svg>`));
+  if(options.blur) p=p.blur(options.blur);
+  if(options.width) p=p.resize(options.width);
+  if(options.orientation) p=p.withMetadata({orientation:options.orientation});
+  return p.jpeg({quality:94}).toBuffer();
+}
+export const file = (bytes, type='image/jpeg') => new Blob([bytes], { type });

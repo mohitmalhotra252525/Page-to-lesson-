@@ -1,0 +1,11 @@
+<resources>
+    <style name="PagePalTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#7040CB</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">#FCFAF7</item>
+        <item name="android:navigationBarColor">#FCFAF7</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowBackground">#FCFAF7</item>
+    </style>
+</resources>

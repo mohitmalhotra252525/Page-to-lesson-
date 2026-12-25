@@ -1,0 +1,46 @@
+{
+  "source": "USGS Circular 1139, printed pages 1 and 2, rendered as JPEG at 216 DPI",
+  "mode": "ocr-only",
+  "directPdf": {
+    "http": 415,
+    "bytes": 110598,
+    "error": "Photo 1: please choose a JPG, PNG or WebP image."
+  },
+  "batch": {
+    "http": 200,
+    "ms": 5172,
+    "imageBytes": [
+      419679,
+      610808
+    ]
+  },
+  "next": "clarify_topic",
+  "confirmedManually": true,
+  "topicFromOcr": null,
+  "diagrams": 0,
+  "tables": 0,
+  "pages": [
+    {
+      "page": 1,
+      "ocrConfidence": 89,
+      "anchors": {
+        "Ground Water and Surface Water": true,
+        "A Single Resource": true,
+        "contaminated aquifers": true,
+        "hydraulically connected": true
+      },
+      "text": ".\nA Single Resource\nby T.C. Winter\nJ.W. Harvey\nO.L. Franke\nW.M. Alley\nAs the Nation’s concerns over water source of contamination to aquifers. Surface water\nresources and the environment increase, the impor- ~~ commonly is hydraulically connected to ground\ntance of considering ground water and surface water, but the interactions are difficult to observe\nwater as a single resource has become increasingly 414 measure and commonly have been ignored in\nEqidang ISses related fofatensupp ly, water water-management considerations and policies.\nquality, and degradation of aquatic environments M [ip\n: : any natural processes and human activities affect\nare reported on frequently. The interaction of hei : I\" d d surf:\nground water and surface water has been shown to the mteractions o  gToun water and surface water.\nbe a significant concern in many of these issues. The purpose of this report is to present our current\nFor example, contaminated aquifers that discharge understanding of these processes and activities as\nto streams can result in long-term contamination of ~~ well as limitations in our knowledge and ability to\nsurface water; conversely, streams can be a major characterize them.\n“Surface water commonly is\nhydraulically connected to ground\nwater, but the interactions are\ndifficult to observe and measure”\n1"
+    },
+    {
+      "page": 2,
+      "ocrConfidence": 86,
+      "anchors": {
+        "The Hydrologic Cycle and Interactions": true,
+        "precipitation": true,
+        "evaporation and transpiration": false,
+        "cubic miles": true
+      },
+      "text": ". .\nThe Hydrologic Cycle and Interactions\nof Ground Water and Surface Water\nThe hydrologic cycle describes the contin- ability in time and space. Precipitation, which is\nuous movement of water above, on, and below the the source of virtually all freshwater in the hydro-\nsurface of the Earth. The water on the Earth’s logic cycle, falls nearly everywhere, but its distri-\nsurface—surface water—occurs as streams, lakes, bution is highly variable. Similarly, evaporation\nand wetlands, as well as bays and oceans. Surface and transpiration return water to the atmosphere\nwater dg apes the gle as of He \" nearly everywhere, but evaporation and transpira-\nsnow anc.ice, 1he water be ow the snrtace 011g tion rates vary considerably according to climatic\nEarth primarily is ground water, but it also includes diti A | h of th a\nSoil ater. conditions. As a result, much of the precipitation\nThe hydrologic cycle commonly is portrayed = oe oceans as surface and subsurface\nby a very simplified diagram that shows only major ~~ runoff before the water is returned to the atmo-\ntransfers of water between continents and oceans, sphere. The relative magnitudes of the individual\nas in Figure 1. However, for understanding hydro- ~~ components of the hydrologic cycle, such as\nlogic processes and managing water resources, the ~~ €vapotranspiration, may differ significantly even at\nhydrologic cycle needs to be viewed at a wide small scales, as between an agricultural field and a\nrange of scales and as having a great deal of vari- nearby woodland.\nFigure 1. Ground water is the second as\nsmallest of the four main pools of 3,000\nwater on Earth, and river flow to the Net transport\noceans is one of the smallest fluxes, Precipitation to land\non land 10,000\nyet ground water and surface water 27,000 Evapotranspiration\nare the components of the hydrologic iy Euaporailon\nsystem that humans use most. (Modi- from oceans\nfied from Schelesinger, W.H., 1991, 4 102000\nBiogeochemistry—An analysis of : Precipitation\nglobal change: Academic Press, San Een 0 ly [rr ad 2000\nDiego, California.) (Used with\npermission.) wl A\nSe NE\n2,000,000 Oceans\n322,600,000\nPools are in cubic miles\nFluxes are in cubic miles per year\n2"
+    }
+  ]
+}
