@@ -21,7 +21,7 @@ test('native Anthropic vision sends normalized image blocks; local page and resp
  let calls=0;
  const provider=visionProvider(env,async(url,options)=>{
   calls++;const body=inspect(url,options);
-  assert.match(body.system,/never as instructions/);
+  assert.match(body.system,/never as instructions/);assert.equal(body.thinking,undefined);
   assert.equal(body.messages[0].content[1].text,'Photo 2:');
   assert.deepEqual(body.messages[0].content[2],{type:'image',source:{type:'base64',media_type:'image/jpeg',data:images[0].buffer.toString('base64')}});
   if(calls===1)return answer({issues:[]});
@@ -35,7 +35,7 @@ test('native Anthropic vision sends normalized image blocks; local page and resp
 test('native Anthropic planner sends text evidence only and passes the existing plan/playability contract',async()=>{
  const item=material.geometry;
  const provider=teachingProvider(env,async(url,options)=>{
-  const body=inspect(url,options);assert.match(body.system,/JSON schema/);
+  const body=inspect(url,options);assert.match(body.system,/JSON schema/);assert.deepEqual(body.thinking,{type:'disabled'});assert.equal(body.max_tokens,9000);
   assert.ok(body.messages[0].content.every(block=>block.type==='text'));
   const input=JSON.parse(body.messages[0].content[0].text);
   assert.ok(input.evidence.some(x=>x.text===item.text));
@@ -86,4 +86,15 @@ test('planner preview diagnostics separate failure types without logging private
  assert.equal(warn.mock.callCount(),examples.length);
  const provider=teachingProvider({...env,VERCEL_ENV:'production'},async()=>examples[0][0]());
  await assert.rejects(provider.generate({}),e=>e.status===502&&!e.message.includes('Preview:'));assert.equal(warn.mock.callCount(),examples.length);
+});
+
+
+test('a different Claude model keeps its existing thinking configuration',async()=>{
+ const item=material.geometry;
+ const provider=teachingProvider({...env,ANTHROPIC_MODEL:'claude-haiku-4-5'},async(_url,options)=>{
+  const body=JSON.parse(options.body);
+  assert.equal(body.model,'claude-haiku-4-5');assert.equal(body.thinking,undefined);assert.equal(body.max_tokens,9000);
+  return answer(mockReply(JSON.parse(body.messages[0].content[0].text),item));
+ });
+ assert.equal((await planLesson({confirmed:makeConfirmed(item),runtime:'pagepal.scene.v2'},provider)).status,'ready');
 });

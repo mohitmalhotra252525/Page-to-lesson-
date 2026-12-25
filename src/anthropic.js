@@ -17,11 +17,14 @@ export function anthropicMessages(env=process.env,fetcher=fetch){
  if(!key)return null;
  const model=env.ANTHROPIC_MODEL||'claude-haiku-5-5';
  const workspace=env.ANTHROPIC_WORKSPACE_ID;
- return async ({system,content,maxTokens,timeoutMs,allowSingleFence=false})=>{
+ return async ({system,content,maxTokens,timeoutMs,allowSingleFence=false,preferVisibleOutput=false})=>{
   const headers={'x-api-key':key,'anthropic-version':'2023-06-01','content-type':'application/json'};
   if(workspace)headers['anthropic-workspace-id']=workspace;
+  // This model defaults to adaptive thinking, which shares max_tokens with
+  // the JSON response. Reserve the existing ceiling for the planner's reply.
+  const mode=preferVisibleOutput&&model==='claude-haiku-5-5'?{thinking:{type:'disabled'}}:{};
   const response=await fetcher(endpoint,{method:'POST',headers,redirect:'error',signal:AbortSignal.timeout(timeoutMs),
-   body:JSON.stringify({model,system,messages:[{role:'user',content}],max_tokens:maxTokens})});
+   body:JSON.stringify({model,system,messages:[{role:'user',content}],max_tokens:maxTokens,...mode})});
   if(!response.ok)throw new ModelReplyError('provider_http',response.status);
   const raw=await response.text();
   if(raw.length>1024*1024)throw new ModelReplyError('reply_too_large');
