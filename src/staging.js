@@ -106,3 +106,13 @@ export function previewSetupIssue(env){
  const check=checks.filter(([,valid])=>!valid).map(([variable,,hint])=>({variable,hint}));
  return check.length?{error:'Protected Preview setup is not complete yet.',check}:null;
 }
+
+// Static diagnostics for the authenticated Preview. Never return an env value
+// or attempt an Anthropic call from the capabilities route.
+export function previewVisionChecks(env){
+ const check=[];
+ if(env.PAGEPAL_AI_PROVIDER!=='anthropic')check.push({variable:'PAGEPAL_AI_PROVIDER',hint:'Set exactly anthropic, without quotes or spaces.'});
+ if(!env.ANTHROPIC_API_KEY?.trim())check.push({variable:'ANTHROPIC_API_KEY',hint:'Save a fresh key as Sensitive for this Preview branch.'});
+ else if(env.ANTHROPIC_API_KEY!==env.ANTHROPIC_API_KEY.trim())check.push({variable:'ANTHROPIC_API_KEY',hint:'Replace the value without surrounding spaces or line breaks.'});
+ return check;
+}

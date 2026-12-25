@@ -11,7 +11,7 @@ import { teachingProvider } from './teaching/provider.js';
 import { planLesson } from './teaching/engine.js';
 import { validatePlayable, PlayerContractError } from './player/contract.js';
 import { createFamilyService, FamilyError } from './parent/service.js';
-import { staging } from './staging.js';
+import { staging, previewVisionChecks } from './staging.js';
 import { familyRouter } from './parent/router.js';
 
 const assets = new Map([
@@ -73,7 +73,11 @@ export function createServer({ ocr = localOcr(), vision, teaching, maxActive = 2
         const [file,type] = assets.get(path); const bytes=await readFile(new URL(file,publicRoot));
         return send(200,type.startsWith('application/json')?JSON.parse(bytes.toString('utf8')):bytes,type);
       }
-      if (req.method === 'GET' && path === '/api/capabilities') { stage?.session(req,res);return send(200,{ vision:!!vision, teaching:!!teaching, limits:LIMITS,...(stage?{educationalGate:true}:{}) }); }
+      if (req.method === 'GET' && path === '/api/capabilities') {
+        stage?.session(req,res);
+        return send(200,{vision:!!vision,teaching:!!teaching,limits:LIMITS,
+          ...(stage?{educationalGate:true,anthropicSelected:stageEnv.PAGEPAL_AI_PROVIDER==='anthropic',visionSetup:previewVisionChecks(stageEnv)}:{})});
+      }
       if(household.matches(path))return await household.run(req,res,url,body,send);
       if (req.method === 'POST' && path.startsWith('/api/')) {
         if (req.headers['sec-fetch-site'] === 'cross-site') {

@@ -119,3 +119,18 @@ test('named staging branch does not run the legacy app without Preview-only secu
  assert.doesNotMatch(JSON.stringify(report),/private-test-marker|fake unit-test secret/);
  assert.equal(previewSetupIssue(configured),null);
 });
+
+test('authenticated staging capabilities identify missing vision settings without returning values',async()=>{
+ const auth={authorization:`Basic ${Buffer.from('pilot:fake-private-passphrase').toString('base64')}`};
+ for(const [extra,expected,selected] of [
+  [{PAGEPAL_AI_PROVIDER:' unexpected-fake-provider ',ANTHROPIC_API_KEY:'fixture-not-a-live-credential'},['PAGEPAL_AI_PROVIDER'],false],
+  [{PAGEPAL_AI_PROVIDER:'anthropic'},['ANTHROPIC_API_KEY'],true],
+ ]){
+  await server({stageEnv:{...env,PAGEPAL_STAGE_ACCESS:'fake-private-passphrase',...extra}},async base=>{
+   assert.equal((await fetch(base+'/api/capabilities')).status,401);
+   const res=await fetch(base+'/api/capabilities',{headers:auth}),text=await res.text();assert.equal(res.status,200);
+   assert.doesNotMatch(text,/unexpected-fake-provider|fixture-not-a-live-credential|fake-private-passphrase/);
+   const b=JSON.parse(text);assert.equal(b.vision,false);assert.equal(b.anthropicSelected,selected);assert.deepEqual(b.visionSetup.map(c=>c.variable),expected);
+  });
+ }
+});
